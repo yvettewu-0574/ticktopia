@@ -18,8 +18,448 @@
     <!-- LINK TO YOUR JS HERE. NOTE THE DEFER ATTRIBUTE. -->
     <script src="scripts/scripts.js" defer></script>
   </head>
-  <body>
-    <!-- YOUR HTML GOES HERE -->
+  
+
+
+  <body> <!-- YOUR HTML GOES HERE -->
+ <!-- HOME PAGE -->
+  <section id="home" class="page">
+    <header class="page-header">
+      <p class="logo">TICKTOPIA</p>
+      <button class="help-button" id="help-home">?</button>
+    </header>
+
+    <div class="home-content">
+      <h1>TICKTOPIA</h1>
+      <p>5 challenges. No clocks to trust. Just your instincts.</p>
+      <button id="play-button">LET'S PLAY →</button>
+    </div>
+  </section>
+
+
+
+  <!-- HOW TO PLAY POPUP -->
+  <div id="how-to-play" class="popup">
+    <div class="popup-content">
+      <h2>HOW TO PLAY</h2>
+      <p>
+        Take on 5 fun challenges to test
+        your sense of time!
+      </p>
+      <p>
+        Each level has its own instructions,
+        so just follow along and trust your instincts.
+      </p>
+      <p>
+        Discover how well you and time get along!
+      </p>
+      <button class="close-button">GOT IT!</button>
+    </div>
+  </div>
+
+
+
+  <!-- LEVEL 1: INNER CLOCK -->
+  <section id="level1" class="page">
+    <header class="page-header">
+      <p class="logo">TICKTOPIA</p>
+      <p class="level-number">LEVEL 1/5</p>
+      <button class="help-button" id="help1">?</button>
+    </header>
+
+    <div class="game-content">
+      <h2>LEVEL 1 Inner Clock</h2>
+      <p class="target-time">
+        Your Target: <span id="target1">10</span>s
+      </p>
+      <div class="timer">
+        <p id="timer1">00:00</p>
+      </div>
+      <button id="start1">START →</button>
+      <button id="stop1">NOW!</button>
+    </div>
+  </section>
+
+
+
+  <!-- LEVEL 1 INSTRUCTIONS -->
+  <div id="instruction1" class="popup">
+    <div class="popup-content">
+      <h2>① Inner Clock</h2>
+      <p>
+        Press START to begin.
+        The timer will gradually fade away.
+      </p>
+      <p>
+        Press NOW! when you think you've
+        reached the target time.
+      </p>
+      <button class="close-button">GOT IT!</button>
+    </div>
+  </div>
+
+
+  <!-- LEVEL 1 RESULT -->
+  <section id="result1" class="page">
+    <header class="page-header">
+      <p class="logo">TICKTOPIA</p>
+      <p class="level-number">LEVEL 1/5</p>
+    </header>
+    <div class="result-content">
+      <h2>LEVEL 1 Complete!</h2>
+      <p>Your Time:</p>
+      <h1 id="time1">9.2s</h1>
+      <p>Target: <span id="result-target1">10</span>s</p>
+      <p>Difference: <span id="difference1">-0.8s</span></p>
+      <button id="next1">NEXT LEVEL →</button>
+    </div>
+  </section>
+
+
+  <!-- LEVEL 2: PLAYBACK SPEED -->
+  <section id="level2" class="page">
+    <header class="page-header">
+      <p class="logo">TICKTOPIA</p>
+      <p class="level-number">LEVEL 2/5</p>
+      <button class="help-button" id="help2">?</button>
+    </header>
+    <div class="game-content">
+      <h2>LEVEL 2 Playback Speed</h2>
+      <p class="target-time">
+        Your Target: <span id="target2">6</span>s
+      </p>
+      <div class="timer">
+        <p class="speed">
+          SPEED: <span id="speed2">2.0</span>X
+        </p>
+        <p id="timer2">00:00</p>
+      </div>
+      <button id="start2">START →</button>
+      <button id="stop2">NOW!</button>
+    </div>
+  </section>
+
+
+
+  <!-- LEVEL 2 INSTRUCTIONS -->
+  <div id="instruction2" class="popup">
+    <div class="popup-content">
+      <h2>② Playback Speed</h2>
+      <p>
+        Clock will randomly speed up or slow down,
+        then gradually fade away.
+      </p>
+      <p>
+        At 2x speed, your clock counts
+        2 seconds for every 1 real second.
+      </p>
+      <p>
+        Press NOW! when you think your clock
+        has reached the target time.
+      </p>
+      <button class="close-button">GOT IT!</button>
+    </div>
+  </div>
+
+
+
+  <!-- LEVEL 2 RESULT -->
+  <section id="result2" class="page">
+    <header class="page-header">
+      <p class="logo">TICKTOPIA</p>
+      <p class="level-number">LEVEL 2/5</p>
+    </header>
+    <div class="result-content">
+      <h2>LEVEL 2 Complete!</h2>
+      <p>Your Time:</p>
+      <h1 id="time2">6.8s</h1>
+      <p>Target: <span id="result-target2">6</span>s</p>
+      <p>Difference: <span id="difference2">+0.8s</span></p>
+      <button id="next2">NEXT LEVEL →</button>
+    </div>
+  </section>
+
+
+  
+  <!-- LEVEL 3: TWISTED CLOCK -->
+  <section id="level3" class="page">
+    <header class="page-header">
+      <p class="logo">TICKTOPIA</p>
+      <p class="level-number">LEVEL 3/5</p>
+      <button class="help-button" id="help3">?</button>
+    </header>
+    <div class="game-content">
+      <h2>LEVEL 3 Twisted Clock</h2>
+      <p class="target-time">
+        Your Target: <span id="target3">15</span>s
+      </p>
+      <div class="clock">
+        <div class="clock-hand"></div>
+      </div>
+      <div class="timer">
+        <p id="timer3">00:00</p>
+      </div>
+      <button id="start3">START →</button>
+      <button id="stop3">NOW!</button>
+    </div>
+  </section>
+
+
+
+  <!-- LEVEL 3 INSTRUCTIONS -->
+  <div id="instruction3" class="popup">
+    <div class="popup-content">
+      <h2>③ Twisted Clock</h2>
+      <p>
+        Its hand completes a full circle
+        in just 20 seconds.
+      </p>
+      <p>
+        Press START, then hit NOW!
+        when you think the target time has passed.
+      </p>
+      <button class="close-button">GOT IT!</button>
+    </div>
+  </div>
+
+
+
+  <!-- LEVEL 3 RESULT -->
+  <section id="result3" class="page">
+    <header class="page-header">
+      <p class="logo">TICKTOPIA</p>
+      <p class="level-number">LEVEL 3/5</p>
+    </header>
+    <div class="result-content">
+      <h2>LEVEL 3 Complete!</h2>
+      <p>Your Time:</p>
+      <h1 id="time3">12.5s</h1>
+      <p>Target: <span id="result-target3">15</span>s</p>
+      <p>Difference: <span id="difference3">-2.5s</span></p>
+      <button id="next3">NEXT LEVEL →</button>
+    </div>
+  </section>
+
+
+
+  <!-- LEVEL 4: SAND CLOCK -->
+  <section id="level4" class="page">
+    <header class="page-header">
+      <p class="logo">TICKTOPIA</p>
+      <p class="level-number">LEVEL 4/5</p>
+      <button class="help-button" id="help4">?</button>
+    </header>
+    <div class="game-content">
+      <h2>LEVEL 4 Sand Clock</h2>
+      <p class="target-time">
+        Your Target: <span id="target4">18</span>s
+      </p>
+      <div class="hourglass">
+        <div class="hourglass-top"></div>
+        <div class="hourglass-bottom"></div>
+      </div>
+      <div class="timer">
+        <p id="timer4">00:00</p>
+      </div>
+      <button id="start4">START →</button>
+      <button id="stop4">NOW!</button>
+    </div>
+  </section>
+
+
+
+  <!-- LEVEL 4 INSTRUCTIONS -->
+  <div id="instruction4" class="popup">
+    <div class="popup-content">
+      <h2>④ Sand Clock</h2>
+      <p>
+        Watch the hourglass until it finishes.
+      </p>
+      <p>
+        Then press START and try to recreate
+        the same duration without seeing the clock.
+      </p>
+      <p>
+        Press NOW! when you think the time is up.
+      </p>
+      <button class="close-button">GOT IT!</button>
+    </div>
+  </div>
+
+
+
+  <!-- LEVEL 4 RESULT -->
+  <section id="result4" class="page">
+    <header class="page-header">
+      <p class="logo">TICKTOPIA</p>
+      <p class="level-number">LEVEL 4/5</p>
+    </header>
+    <div class="result-content">
+      <h2>LEVEL 4 Complete!</h2>
+      <p>Your Time:</p>
+      <h1 id="time4">16.3s</h1>
+      <p>Target: <span id="result-target4">18</span>s</p>
+      <p>Difference: <span id="difference4">-1.7s</span></p>
+      <button id="next4">NEXT LEVEL →</button>
+    </div>
+  </section>
+
+
+
+  <!-- LEVEL 5: COLOR HUNT -->
+  <section id="level5" class="page">
+    <header class="page-header">
+      <p class="logo">TICKTOPIA</p>
+      <p class="level-number">LEVEL 5/5</p>
+      <button class="help-button" id="help5">?</button>
+    </header>
+    
+    <div class="game-content">
+      <h2>LEVEL 5 Color Hunt</h2>
+      <p class="target-time">
+        Your Target: <span id="target5">20</span>s
+      </p>
+      <p class="target-color">
+        Color: <span id="target-color">Red</span>
+      </p>
+      
+      <div id="color-game">
+        <button class="color-square red" aria-label="Red square"></button>
+        <button class="color-square blue" aria-label="Blue square"></button>
+        <button class="color-square red" aria-label="Red square"></button>
+        <button class="color-square blue" aria-label="Blue square"></button>
+      </div>
+      
+      <div class="timer">
+        <p id="timer5">00:00</p>
+      </div>
+      
+      <button id="start5">START →</button>
+      <button id="stop5">NOW!</button>
+    </div>
+
+  </section>
+
+
+
+  <!-- LEVEL 5 INSTRUCTIONS -->
+  <div id="instruction5" class="popup">
+    <div class="popup-content">
+      <h2>⑤ Color Hunt</h2>
+      <p>
+        Click as many squares of the target
+        color as you can.
+      </p>
+      <p>
+        At the same time, estimate the
+        target duration.
+      </p>
+      <p>
+        Press NOW! when you think the time is up.
+      </p>
+      <button class="close-button">GOT IT!</button>
+    </div>
+  </div>
+
+
+
+  <!-- LEVEL 5 RESULT -->
+  <section id="result5" class="page">
+    <header class="page-header">
+      <p class="logo">TICKTOPIA</p>
+      <p class="level-number">LEVEL 5/5</p>
+    </header>
+    <div class="result-content">
+      <h2>LEVEL 5 Complete!</h2>
+      <p>Your Time:</p>
+      <h1 id="time5">18.6s</h1>
+      <p>Target: <span id="result-target5">20</span>s</p>
+      <p>Difference: <span id="difference5">-1.4s</span></p>
+      <button id="see-results">SEE RESULT →</button>
+    </div>
+  </section>
+
+
+
+  <!-- FINAL REPORT -->
+  <section id="final-report" class="page">
+    <header class="page-header">
+      <p class="logo">TICKTOPIA</p>
+    </header>
+    <div class="report-content">
+      <h1>Your Time Perception Report</h1>
+      <div class="report-summary">
+        <div class="animal-result">
+          <h2>Your Time Animal</h2>
+          <div id="animal-image">
+            <p>🦉</p>
+          </div>
+          <h3 id="animal-name">Owl</h3>
+        </div>
+        <div class="accuracy-result">
+          <h2>Overall Accuracy</h2>
+          <p id="accuracy">87%</p>
+        </div>
+      </div>
+
+
+
+      <!-- LEVEL PERFORMANCE -->
+      <div class="level-summary">
+        <h2>Your Performance</h2>
+        <div class="level-score">
+          <p>L1</p>
+          <div class="score-bar"></div>
+          <p id="summary1">-0.8s</p>
+        </div>
+
+        <div class="level-score">
+          <p>L2</p>
+          <div class="score-bar"></div>
+          <p id="summary2">+0.8s</p>
+        </div>
+
+        <div class="level-score">
+          <p>L3</p>
+          <div class="score-bar"></div>
+          <p id="summary3">-2.5s</p>
+        </div>
+
+        <div class="level-score">
+          <p>L4</p>
+          <div class="score-bar"></div>
+          <p id="summary4">-1.7s</p>
+        </div>
+
+        <div class="level-score">
+          <p>L5</p>
+          <div class="score-bar"></div>
+          <p id="summary5">-1.4s</p>
+        </div>
+      </div>
+
+
+
+      <!-- ANIMAL DESCRIPTION -->
+      <div class="report-message">
+        <h2 id="animal-title">THE WISE OWL</h2>
+        <p id="animal-description">
+          You've got a great sense of time!
+          Your inner clock is pretty reliable!
+        </p>
+
+        <p id="animal-tip">
+          Try practicing with different timer speeds!
+        </p>
+      </div>
+
+      <button id="play-again">PLAY AGAIN →</button>
+    </div>
+
+  </section>
+
+</body>
+
 
     <!-- YOUR EXTERNAL PLUG-IN MAY ASK YOU TO PUT A SCRIPT TAG HERE. -->
   </body>

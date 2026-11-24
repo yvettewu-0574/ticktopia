@@ -3,9 +3,619 @@
 /* ===== NEXT WRITE GLOBAL STYLES, THEN USE MEDIA QUERIES FOR LAYOUT/STYLE ADJUSTMENTS ===== */
 /* ===== STARTER CSS BELOW FOR body AND p IS JUST AN EXAMPLE... YOU MAY DELETE IT ===== */
 
-body {
-    background: magenta;
+
+/* GOOGLE FONTS */
+
+@import url('https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@400;500;600;700&family=Silkscreen:wght@400;700&display=swap');
+
+
+/* COLORS */
+
+:root {
+  --dark: #1F1B24;
+  --pink: #DC5494;
+  --cream: #FDF6EF;
+  --blue: #CFE9FF;
+  --yellow: #FFE8A3;
+  --green: #D8F5C7;
+  --purple: #E6D6FF;
+  --white: #FFFFFF;
 }
+
+
+/* GENERAL STYLES */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  font-family: "Pixelify Sans", Arial, sans-serif;
+  background-color: var(--cream);
+  color: var(--dark);
+}
+
+body {
+  margin: 0;
+}
+
+h1,
+h2,
+h3 {
+  font-family: "Silkscreen", monospace;
+  margin-top: 0;
+}
+
 p {
-    font-size: 2em;
+  line-height: 1.6;
+}
+
+button {
+  font-family: "Silkscreen", monospace;
+  font-size: 0.9rem;
+  background-color: var(--pink);
+  color: var(--white);
+  border: 3px solid var(--dark);
+  border-radius: 4px;
+  padding: 0.8rem 1.5rem;
+  box-shadow: 4px 4px 0 var(--dark);
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+button:hover {
+  background-color: var(--yellow);
+  color: var(--dark);
+}
+
+button:active {
+  box-shadow: 1px 1px 0 var(--dark);
+  transform: translate(3px, 3px);
+}
+
+button:focus-visible {
+  outline: 3px solid var(--pink);
+  outline-offset: 4px;
+}
+
+
+/* PAGE LAYOUT */
+
+.page {
+  display: none;
+  min-height: 100vh;
+  background-color: var(--cream);
+  border: 5px solid var(--dark);
+}
+
+#home {
+  display: block;
+}
+
+
+/* PAGE HEADER */
+
+.page-header {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  background-color: var(--dark);
+  color: var(--white);
+  padding: 1rem 2rem;
+  min-height: 70px;
+}
+
+.logo {
+  font-family: "Silkscreen", monospace;
+  font-size: 1.1rem;
+  margin: 0;
+}
+
+.level-number {
+  margin: 0 0 0 auto;
+  font-family: "Silkscreen", monospace;
+  font-size: 0.85rem;
+  background-color: var(--pink);
+  padding: 0.4rem 0.7rem;
+}
+
+.help-button {
+  background-color: var(--cream);
+  color: var(--dark);
+  padding: 0.3rem 0.7rem;
+  font-size: 1rem;
+  box-shadow: none;
+  margin-left: auto;
+}
+
+.level-number + .help-button {
+  margin-left: 0;
+}
+
+
+/* HOME PAGE */
+
+.home-content {
+  min-height: 80vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  padding: 2rem;
+}
+
+.home-content h1 {
+  font-size: 4rem;
+  color: var(--dark);
+  text-shadow: 4px 4px 0 var(--pink);
+  margin-bottom: 1rem;
+}
+
+.home-content p {
+  font-size: 1.3rem;
+  max-width: 550px;
+  margin-bottom: 2rem;
+}
+
+#play-button {
+  font-size: 1.1rem;
+  padding: 1rem 2rem;
+}
+
+
+/* GAME LEVELS */
+
+.game-content {
+  min-height: 75vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  padding: 2rem;
+}
+
+.game-content h2 {
+  font-size: 1.8rem;
+  margin-bottom: 2rem;
+}
+
+.target-time {
+  font-size: 1.5rem;
+  margin-bottom: 1rem;
+}
+
+.target-time span {
+  background-color: var(--yellow);
+  padding: 0.1rem 0.5rem;
+}
+
+
+/* TIMER */
+
+.timer {
+  background-color: var(--blue);
+  border: 3px solid var(--dark);
+  border-radius: 6px;
+  box-shadow: 5px 5px 0 var(--dark);
+  padding: 1rem 3rem;
+  margin: 1.5rem 0 2rem;
+  text-align: center;
+}
+
+.timer p {
+  font-family: "Pixelify Sans", monospace;
+  font-size: 3.5rem;
+  line-height: 1;
+  margin: 0;
+}
+
+.timer .speed {
+  font-family: "Silkscreen", monospace;
+  font-size: 0.9rem;
+  margin-bottom: 1rem;
+}
+
+
+/* START AND STOP BUTTONS */
+
+.game-content > button {
+  margin: 0.5rem;
+}
+
+#stop1,
+#stop2,
+#stop3,
+#stop4,
+#stop5 {
+  background-color: var(--yellow);
+  color: var(--dark);
+}
+
+
+/* TWISTED CLOCK */
+
+.clock {
+  width: 110px;
+  height: 110px;
+  border: 4px solid var(--dark);
+  border-radius: 50%;
+  background-color: var(--white);
+  position: relative;
+  margin: 1rem;
+}
+
+.clock-hand {
+  width: 3px;
+  height: 45px;
+  background-color: var(--pink);
+  position: absolute;
+  bottom: 50%;
+  left: 50%;
+  transform-origin: bottom center;
+}
+
+
+/* SAND CLOCK */
+
+.hourglass {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin: 1rem;
+}
+
+.hourglass-top {
+  width: 0;
+  height: 0;
+  border-left: 35px solid transparent;
+  border-right: 35px solid transparent;
+  border-top: 65px solid var(--pink);
+}
+
+.hourglass-bottom {
+  width: 0;
+  height: 0;
+  border-left: 35px solid transparent;
+  border-right: 35px solid transparent;
+  border-bottom: 65px solid var(--yellow);
+}
+
+
+/* COLOR HUNT */
+
+.target-color {
+  font-size: 1.3rem;
+}
+
+#target-color {
+  color: var(--pink);
+  font-weight: bold;
+}
+
+#color-game {
+  width: 100%;
+  max-width: 600px;
+  min-height: 160px;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1rem;
+  margin: 1.5rem 0;
+}
+
+.color-square {
+  width: 65px;
+  height: 65px;
+  padding: 0;
+  border: 3px solid var(--dark);
+  box-shadow: 3px 3px 0 var(--dark);
+  justify-self: center;
+}
+
+.color-square.red {
+  background-color: #FF4757;
+}
+
+.color-square.blue {
+  background-color: #32B5FF;
+}
+
+.color-square:hover {
+  opacity: 0.7;
+}
+
+
+/* POPUPS */
+
+.popup {
+  display: none;
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(31, 27, 36, 0.65);
+  justify-content: center;
+  align-items: center;
+  padding: 1rem;
+  z-index: 10;
+}
+
+.popup-content {
+  width: 100%;
+  max-width: 440px;
+  background-color: var(--cream);
+  border: 4px solid var(--dark);
+  box-shadow: 8px 8px 0 var(--pink);
+  padding: 2.5rem 2rem;
+  text-align: center;
+}
+
+.popup-content h2 {
+  font-size: 1.3rem;
+  margin-bottom: 2rem;
+}
+
+.popup-content p {
+  font-size: 1.1rem;
+  margin-bottom: 1.5rem;
+}
+
+.close-button {
+  margin-top: 1rem;
+}
+
+
+/* LEVEL RESULTS */
+
+.result-content {
+  min-height: 75vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  padding: 2rem;
+}
+
+.result-content h2 {
+  font-size: 1.8rem;
+  margin-bottom: 2rem;
+}
+
+.result-content h1 {
+  font-family: "Pixelify Sans", monospace;
+  font-size: 5rem;
+  color: var(--pink);
+  margin: 0 0 1rem;
+}
+
+.result-content p {
+  font-size: 1.2rem;
+  margin: 0.4rem;
+}
+
+.result-content button {
+  margin-top: 2rem;
+}
+
+
+/* FINAL REPORT */
+
+.report-content {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 3rem 2rem;
+  text-align: center;
+}
+
+.report-content > h1 {
+  font-size: 1.8rem;
+  margin-bottom: 3rem;
+}
+
+.report-summary {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 2rem;
+  margin-bottom: 3rem;
+}
+
+.animal-result,
+.accuracy-result {
+  border: 3px solid var(--dark);
+  background-color: var(--white);
+  padding: 2rem;
+  box-shadow: 5px 5px 0 var(--dark);
+}
+
+.animal-result h2,
+.accuracy-result h2 {
+  font-size: 1rem;
+}
+
+#animal-image p {
+  font-size: 4rem;
+  margin: 0.5rem;
+}
+
+#animal-name {
+  font-size: 1.2rem;
+  margin-bottom: 0;
+}
+
+#accuracy {
+  font-family: "Pixelify Sans", monospace;
+  font-size: 5rem;
+  color: var(--pink);
+  margin: 1rem 0;
+}
+
+
+/* PERFORMANCE BARS */
+
+.level-summary {
+  border: 3px solid var(--dark);
+  background-color: var(--white);
+  padding: 2rem;
+  margin-bottom: 3rem;
+}
+
+.level-summary h2 {
+  font-size: 1.2rem;
+  margin-bottom: 2rem;
+}
+
+.level-score {
+  display: grid;
+  grid-template-columns: 40px 1fr 70px;
+  align-items: center;
+  gap: 1rem;
+  margin-bottom: 1rem;
+}
+
+.level-score p {
+  margin: 0;
+}
+
+.score-bar {
+  height: 18px;
+  border: 2px solid var(--dark);
+  background-color: var(--blue);
+}
+
+.level-score:nth-child(3) .score-bar {
+  background-color: var(--yellow);
+}
+
+.level-score:nth-child(4) .score-bar {
+  background-color: var(--pink);
+}
+
+.level-score:nth-child(5) .score-bar {
+  background-color: var(--green);
+}
+
+.level-score:nth-child(6) .score-bar {
+  background-color: var(--purple);
+}
+
+
+/* REPORT MESSAGE */
+
+.report-message {
+  margin-bottom: 2rem;
+}
+
+.report-message h2 {
+  font-size: 1.5rem;
+  color: var(--pink);
+}
+
+.report-message p {
+  font-size: 1.2rem;
+}
+
+#play-again {
+  margin-bottom: 2rem;
+}
+
+
+/* RESPONSIVE DESIGN */
+
+@media (max-width: 600px) {
+
+  .page-header {
+    padding: 1rem;
+  }
+
+  .logo {
+    font-size: 0.85rem;
+  }
+
+  .level-number {
+    font-size: 0.7rem;
+  }
+
+  .home-content h1 {
+    font-size: 2.5rem;
+  }
+
+  .home-content p {
+    font-size: 1.1rem;
+  }
+
+  .game-content h2 {
+    font-size: 1.3rem;
+  }
+
+  .timer {
+    padding: 1rem 2rem;
+  }
+
+  .timer p {
+    font-size: 2.5rem;
+  }
+
+  #color-game {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .report-summary {
+    grid-template-columns: 1fr;
+  }
+
+  .report-content {
+    padding: 2rem 1rem;
+  }
+
+  .report-content > h1 {
+    font-size: 1.3rem;
+  }
+
+  .level-summary {
+    padding: 1rem;
+  }
+
+  .level-score {
+    grid-template-columns: 30px 1fr 55px;
+    gap: 0.5rem;
+  }
+
+  .popup-content {
+    padding: 2rem 1rem;
+  }
+
+}
+
+
+
+/* HIDE STOP BUTTONS BEFORE START */
+#stop1,
+#stop2,
+#stop3,
+#stop4,
+#stop5 {
+  display: none;
+}
+
+/* TIMER FADE */
+
+.timer p {
+  transition: opacity 1s;
+}
+
+/* CLOCK HAND */
+
+.clock-hand {
+  transform-origin: bottom center;
+}
+
+/* COLOR HUNT */
+
+.color-square {
+  cursor: pointer;
 }
