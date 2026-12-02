@@ -148,23 +148,22 @@ button:focus-visible {
 }
 
 .home-content h1 {
-  font-size: 4rem;
+  font-size: 10vw;
   color: var(--dark);
-  text-shadow: 4px 4px 0 var(--pink);
+  text-shadow: 6px 6px 0 var(--pink);
   margin-bottom: 1rem;
 }
 
 .home-content p {
-  font-size: 1.3rem;
-  max-width: 550px;
+  font-size: 1.5rem;
+  max-width: 800px;
   margin-bottom: 2rem;
 }
 
 #play-button {
-  font-size: 1.1rem;
-  padding: 1rem 2rem;
+  font-size: 1.3rem;
+  padding: 1.2rem 2.5rem;
 }
-
 
 /* GAME LEVELS */
 
@@ -540,13 +539,19 @@ button:focus-visible {
     font-size: 0.7rem;
   }
 
-  .home-content h1 {
-    font-size: 2.5rem;
-  }
+ .home-content h1 {
+  font-size: 9vw;
+  text-shadow: 3px 3px 0 var(--pink);
+}
 
-  .home-content p {
-    font-size: 1.1rem;
-  }
+.home-content p {
+  font-size: 1.1rem;
+}
+
+#play-button {
+  font-size: 1rem;
+  padding: 0.8rem 1.5rem;
+}
 
   .game-content h2 {
     font-size: 1.3rem;
