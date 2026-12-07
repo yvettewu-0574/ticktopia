@@ -1,4 +1,225 @@
 
+/* SOUND EFFECTS */
+
+const AudioContextClass =
+  window.AudioContext || window.webkitAudioAudioContext || window.webkitAudioContext;
+
+const audioContext = AudioContextClass
+  ? new AudioContextClass()
+  : null;
+
+const soundFiles = {
+  next: "sounds/drop_003.ogg",
+  quit: "sounds/drop_004.ogg",
+  play: "sounds/confirmation_001.ogg",
+  start: "sounds/switch_002.ogg",
+  stop: "sounds/switch_004.ogg",
+  help: "sounds/select_006.ogg",
+  correct: "sounds/maximize_008.ogg",
+  report: "sounds/maximize_007.ogg",
+  home: "sounds/drop_002.ogg",
+  soundOn: "sounds/select_005.ogg"
+};
+
+let soundEnabled = true;
+
+const soundBuffers = {};
+
+const activeSounds = new Set();
+
+const soundVolume = audioContext
+  ? audioContext.createGain()
+  : null;
+
+
+/* SOUND VOLUME */
+
+if (soundVolume) {
+
+  soundVolume.gain.value = 0.4;
+
+  soundVolume.connect(audioContext.destination);
+
+}
+
+
+/* PRELOAD AND DECODE SOUNDS */
+
+async function loadSound(name) {
+
+  if (!audioContext) {
+    return;
+  }
+
+  try {
+
+    const response = await fetch(soundFiles[name]);
+
+    if (!response.ok) {
+      throw new Error("Sound file not found");
+    }
+
+    const audioData = await response.arrayBuffer();
+
+    soundBuffers[name] =
+      await audioContext.decodeAudioData(audioData);
+
+  } catch (error) {
+
+    console.log("Unable to load sound:", name, error);
+
+  }
+
+}
+
+
+function loadSounds() {
+
+  return Promise.all(
+    Object.keys(soundFiles).map(loadSound)
+  );
+
+}
+
+const soundsReady = loadSounds();
+
+
+/* ACTIVATE AUDIO */
+
+function activateAudio() {
+
+  if (
+    audioContext &&
+    audioContext.state !== "running"
+  ) {
+
+    return audioContext.resume().catch(function() {});
+
+  }
+
+  return Promise.resolve();
+
+}
+
+document.addEventListener("pointerdown", activateAudio);
+
+document.addEventListener("keydown", activateAudio);
+
+
+/* PLAY SOUND */
+
+function playSound(name) {
+
+  if (
+    !soundEnabled ||
+    !audioContext ||
+    !soundBuffers[name]
+  ) {
+
+    return;
+
+  }
+
+  activateAudio();
+
+  const source = audioContext.createBufferSource();
+
+  source.buffer = soundBuffers[name];
+
+  source.connect(soundVolume);
+
+  activeSounds.add(source);
+
+  source.onended = function() {
+
+    activeSounds.delete(source);
+
+    source.disconnect();
+
+  };
+
+  source.start(0);
+
+}
+
+
+/* STOP ALL SOUNDS */
+
+function stopAllSounds() {
+
+  activeSounds.forEach(function(source) {
+
+    try {
+
+      source.stop();
+
+    } catch (error) {}
+
+  });
+
+  activeSounds.clear();
+
+}
+
+
+/* SOUND TOGGLE */
+
+const soundButtons =
+  document.querySelectorAll(".sound-button");
+
+
+function updateSoundButtons() {
+
+  for (let i = 0; i < soundButtons.length; i++) {
+
+    soundButtons[i].innerHTML = soundEnabled
+      ? '<span aria-hidden="true">🔊</span>'
+      : '<span aria-hidden="true">🔇</span>';
+
+    soundButtons[i].setAttribute(
+      "aria-pressed",
+      String(!soundEnabled)
+    );
+
+    soundButtons[i].setAttribute(
+      "aria-label",
+      "Mute sound effects"
+    );
+
+    soundButtons[i].title = soundEnabled
+      ? "Turn sound off"
+      : "Turn sound on";
+
+  }
+
+}
+
+
+for (let i = 0; i < soundButtons.length; i++) {
+
+  soundButtons[i].addEventListener("click", function() {
+
+    soundEnabled = !soundEnabled;
+
+    if (soundEnabled) {
+
+      playSound("soundOn");
+
+    } else {
+
+      stopAllSounds();
+
+    }
+
+    updateSoundButtons();
+
+  });
+
+}
+
+updateSoundButtons();
+
+
 /* GAME DATA */
 
 let currentLevel = 1;
@@ -122,6 +343,8 @@ for (let i = 0; i < closeButtons.length; i++) {
 
   closeButtons[i].addEventListener("click", function() {
 
+    playSound("next");
+
     closePopups();
 
   });
@@ -131,6 +354,8 @@ for (let i = 0; i < closeButtons.length; i++) {
 
 document.getElementById("help-home").addEventListener("click", function() {
 
+  playSound("help");
+
   showPopup("how-to-play");
 
 });
@@ -139,6 +364,8 @@ document.getElementById("help-home").addEventListener("click", function() {
 for (let i = 1; i <= 5; i++) {
 
   document.getElementById("help" + i).addEventListener("click", function() {
+
+    playSound("help");
 
     showPopup("instruction" + i);
 
@@ -150,6 +377,8 @@ for (let i = 1; i <= 5; i++) {
 /* START GAME */
 
 document.getElementById("play-button").addEventListener("click", function() {
+
+  playSound("play");
 
   currentLevel = 1;
 
@@ -320,6 +549,8 @@ function startTimer(level) {
 
   startTime = Date.now();
 
+  playSound("start");
+
   document.getElementById("start" + level).style.display = "none";
 
   document.getElementById("stop" + level).style.display = "inline-block";
@@ -407,6 +638,8 @@ function stopTimer(level) {
   clearInterval(timerInterval);
 
   let realTime = (Date.now() - startTime) / 1000;
+
+  playSound("stop");
 
   let playerTime = realTime;
 
@@ -645,6 +878,8 @@ function watchSand() {
 
   let watchStart = performance.now();
 
+  playSound("start");
+
 
   /* ANIMATE SAND */
 
@@ -786,6 +1021,8 @@ function createColors() {
         colorCount < requiredClicks
       ) {
 
+        playSound("correct");
+
         colorCount++;
 
         updateText("color-count", colorCount);
@@ -888,6 +1125,8 @@ function calculateLevel5Score() {
 for (let i = 1; i <= 4; i++) {
 
   document.getElementById("next" + i).addEventListener("click", function() {
+
+    playSound("next");
 
     currentLevel = i + 1;
 
@@ -1184,6 +1423,8 @@ function showFinalReport() {
 
   showPage("final-report");
 
+  playSound("report");
+
 }
 
 
@@ -1298,6 +1539,8 @@ for (let i = 1; i <= 5; i++) {
 
   document.getElementById("quit" + i).addEventListener("click", function() {
 
+    playSound("quit");
+
     showPopup("quit-popup");
 
   });
@@ -1307,12 +1550,16 @@ for (let i = 1; i <= 5; i++) {
 
 document.getElementById("confirm-quit").addEventListener("click", function() {
 
+  playSound("quit");
+
   returnHome();
 
 });
 
 
 document.getElementById("cancel-quit").addEventListener("click", function() {
+
+  playSound("next");
 
   closePopups();
 
@@ -1328,6 +1575,8 @@ for (let i = 0; i < logos.length; i++) {
   logos[i].addEventListener("click", function(event) {
 
     event.preventDefault();
+
+    playSound("home");
 
     if (currentPage === "home") {
 
@@ -1352,6 +1601,8 @@ for (let i = 0; i < logos.length; i++) {
 
 document.getElementById("play-again").addEventListener("click", function() {
 
+  playSound("play");
+
   returnHome();
 
 });
@@ -1368,9 +1619,14 @@ document.addEventListener("keydown", function(event) {
   }
 
 
-  /* ALLOW NORMAL KEYBOARD NAVIGATION IN FOOTER */
+  /* ALLOW NORMAL KEYBOARD NAVIGATION */
 
-  if (event.target.closest(".footer-links")) {
+  if (
+    event.target.closest(".footer-links") ||
+    event.target.closest(".sound-button") ||
+    event.target.closest(".help-button") ||
+    event.target.closest(".logo")
+  ) {
 
     return;
 
@@ -1400,6 +1656,8 @@ document.addEventListener("keydown", function(event) {
   /* INSTRUCTION POPUPS */
 
   if (activePopup !== "") {
+
+    playSound("next");
 
     closePopups();
 
@@ -1478,7 +1736,12 @@ document.addEventListener("keydown", function(event) {
 
 document.addEventListener("keyup", function(event) {
 
-  if (event.target.closest(".footer-links")) {
+  if (
+    event.target.closest(".footer-links") ||
+    event.target.closest(".sound-button") ||
+    event.target.closest(".help-button") ||
+    event.target.closest(".logo")
+  ) {
 
     return;
 
@@ -1498,6 +1761,8 @@ document.addEventListener("keyup", function(event) {
 document.addEventListener("keydown", function(event) {
 
   if (event.key === "Escape" && activePopup !== "") {
+
+    playSound("next");
 
     closePopups();
 

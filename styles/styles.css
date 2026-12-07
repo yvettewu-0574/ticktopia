@@ -138,9 +138,14 @@ button:focus-visible {
   display: flex;
   align-items: center;
   justify-content: center;
+  white-space: nowrap;
 }
 
-.help-button {
+
+/* HELP AND SOUND BUTTONS */
+
+.help-button,
+.sound-button {
   background-color: var(--cream);
   color: var(--dark);
   width: 40px;
@@ -154,10 +159,37 @@ button:focus-visible {
   display: flex;
   align-items: center;
   justify-content: center;
+  flex-shrink: 0;
 }
 
-.level-number + .help-button {
+.sound-button {
+  font-size: 1.2rem;
+}
+
+.sound-button span {
+  line-height: 1;
+}
+
+.level-number + .help-button,
+.level-number + .sound-button,
+.sound-button + .help-button {
   margin-left: 0;
+}
+
+.help-button:hover,
+.sound-button:hover {
+  background-color: var(--yellow);
+  color: var(--dark);
+}
+
+.help-button:active,
+.sound-button:active {
+  transform: none;
+  box-shadow: none;
+}
+
+.sound-button[aria-pressed="true"] {
+  background-color: var(--yellow);
 }
 
 
@@ -801,6 +833,7 @@ button:focus-visible {
   background-color: var(--purple);
 }
 
+
 /* HOW TO IMPROVE */
 
 .improvement-section {
@@ -903,6 +936,7 @@ button:focus-visible {
 
   .page-header {
     padding: 1rem;
+    gap: 0.5rem;
   }
 
   .logo {
@@ -915,12 +949,18 @@ button:focus-visible {
 
   .logo,
   .level-number,
-  .help-button {
+  .help-button,
+  .sound-button {
     height: 32px;
   }
 
-  .help-button {
+  .help-button,
+  .sound-button {
     width: 32px;
+  }
+
+  .sound-button {
+    font-size: 1rem;
   }
 
 
@@ -1183,9 +1223,9 @@ button:focus-visible {
   }
 
   .improvement-section h2 {
-  font-size: 1.8rem;
-  margin: -1.5rem -1.5rem 1.5rem;
-}
+    font-size: 1.8rem;
+    margin: -1.5rem -1.5rem 1.5rem;
+  }
 
   .improvement-section h3 {
     font-size: 1.5rem;
