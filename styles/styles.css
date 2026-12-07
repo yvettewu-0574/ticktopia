@@ -162,12 +162,12 @@ button:focus-visible {
   flex-shrink: 0;
 }
 
-.sound-button {
-  font-size: 1.2rem;
-}
-
-.sound-button span {
-  line-height: 1;
+.sound-button img {
+  width: 24px;
+  height: 24px;
+  object-fit: contain;
+  image-rendering: pixelated;
+  display: block;
 }
 
 .level-number + .help-button,
@@ -959,8 +959,9 @@ button:focus-visible {
     width: 32px;
   }
 
-  .sound-button {
-    font-size: 1rem;
+  .sound-button img {
+    width: 20px;
+    height: 20px;
   }
 
 

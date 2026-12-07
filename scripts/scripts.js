@@ -2,7 +2,7 @@
 /* SOUND EFFECTS */
 
 const AudioContextClass =
-  window.AudioContext || window.webkitAudioAudioContext || window.webkitAudioContext;
+  window.AudioContext || window.webkitAudioContext;
 
 const audioContext = AudioContextClass
   ? new AudioContextClass()
@@ -35,11 +35,8 @@ const soundVolume = audioContext
 /* SOUND VOLUME */
 
 if (soundVolume) {
-
   soundVolume.gain.value = 0.4;
-
   soundVolume.connect(audioContext.destination);
-
 }
 
 
@@ -162,6 +159,17 @@ function stopAllSounds() {
 }
 
 
+/* PRELOAD SOUND ICONS */
+
+const soundOnIcon = new Image();
+
+soundOnIcon.src = "images/sound-on.png";
+
+const soundOffIcon = new Image();
+
+soundOffIcon.src = "images/sound-off.png";
+
+
 /* SOUND TOGGLE */
 
 const soundButtons =
@@ -172,9 +180,15 @@ function updateSoundButtons() {
 
   for (let i = 0; i < soundButtons.length; i++) {
 
-    soundButtons[i].innerHTML = soundEnabled
-      ? '<span aria-hidden="true">🔊</span>'
-      : '<span aria-hidden="true">🔇</span>';
+    const soundIcon = soundButtons[i].querySelector("img");
+
+    if (soundIcon) {
+
+      soundIcon.src = soundEnabled
+        ? "images/sound-on.png"
+        : "images/sound-off.png";
+
+    }
 
     soundButtons[i].setAttribute(
       "aria-pressed",
@@ -1631,7 +1645,6 @@ document.addEventListener("keydown", function(event) {
     return;
 
   }
-
 
   event.preventDefault();
 
