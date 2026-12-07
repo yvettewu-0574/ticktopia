@@ -1,15 +1,15 @@
+
 /* GAME DATA */
 
 let currentLevel = 1;
 let currentPage = "home";
+let activePopup = "";
 
 let targets = [5, 5, 8, 8, 10];
 let times = [0, 0, 0, 0, 0];
 let differences = [0, 0, 0, 0, 0];
 
-let levelScores = [0, 0, 0, 0, 0];
-
-const levelNames = [
+let levelNames = [
   "Inner Clock",
   "Playback Speed",
   "Twisted Clock",
@@ -32,9 +32,7 @@ let colorCount = 0;
 let targetColor = "red";
 let requiredClicks = 5;
 let level5Score = 0;
-
-let activePopup = "";
-let quitTrigger = null;
+let targetPosition = -1;
 
 
 /* UPDATE TEXT */
@@ -44,8 +42,27 @@ function updateText(id, value) {
   const element = document.getElementById(id);
 
   if (element) {
+
     element.textContent = value;
+
   }
+
+}
+
+
+/* FORMAT TIME DIFFERENCE */
+
+function formatDifference(difference) {
+
+  let differenceText = difference.toFixed(1) + "s";
+
+  if (difference > 0) {
+
+    differenceText = "+" + differenceText;
+
+  }
+
+  return differenceText;
 
 }
 
@@ -57,7 +74,9 @@ function showPage(pageId) {
   const pages = document.querySelectorAll(".page");
 
   for (let i = 0; i < pages.length; i++) {
+
     pages[i].style.display = "none";
+
   }
 
   document.getElementById(pageId).style.display = "block";
@@ -79,14 +98,6 @@ function showPopup(popupId) {
 
   activePopup = popupId;
 
-  const closeButton = document.querySelector(
-    "#" + popupId + " .close-button"
-  );
-
-  if (closeButton) {
-    closeButton.focus();
-  }
-
 }
 
 
@@ -95,7 +106,9 @@ function closePopups() {
   const popups = document.querySelectorAll(".popup");
 
   for (let i = 0; i < popups.length; i++) {
+
     popups[i].style.display = "none";
+
   }
 
   activePopup = "";
@@ -158,6 +171,7 @@ function setupLevel(level) {
   sandWatching = false;
 
   clearInterval(timerInterval);
+
   cancelAnimationFrame(sandAnimation);
 
   document.getElementById("timer" + level).textContent = "00:00";
@@ -198,7 +212,7 @@ function setupLevel(level) {
 
     }
 
-    document.getElementById("speed2").textContent = speed.toFixed(1);
+    updateText("speed2", speed.toFixed(1));
 
   }
 
@@ -223,9 +237,9 @@ function setupLevel(level) {
 
     targets[3] = sandDuration;
 
-    document.getElementById("timer4").textContent = "READY";
+    updateText("timer4", "READY");
 
-    document.getElementById("start4").textContent = "START →";
+    updateText("start4", "START →");
 
     document.getElementById("start4").disabled = false;
 
@@ -244,7 +258,16 @@ function setupLevel(level) {
 
     level5Score = 0;
 
+    targetPosition = -1;
+
+
+    /* REQUIRED CLICKS BASED ON TARGET TIME */
+
+    requiredClicks = Math.ceil(targets[4] / 2);
+
     updateText("color-count", colorCount);
+
+    updateText("required-clicks", requiredClicks);
 
 
     /* RANDOM TARGET COLOR */
@@ -265,11 +288,7 @@ function setupLevel(level) {
 
     const colorLabel = document.getElementById("target-color");
 
-    if (colorLabel) {
-
-      colorLabel.className = targetColor;
-
-    }
+    colorLabel.className = targetColor;
 
     createColors();
 
@@ -291,7 +310,7 @@ function setupLevel(level) {
 
 function startTimer(level) {
 
-  if (running) {
+  if (running || activePopup !== "") {
 
     return;
 
@@ -345,8 +364,7 @@ function startTimer(level) {
 
     /* DISPLAY TIME */
 
-    document.getElementById("timer" + level).textContent =
-      displayedTime.toFixed(2);
+    updateText("timer" + level, displayedTime.toFixed(2));
 
 
     /* FADE TIMER */
@@ -378,7 +396,7 @@ function startTimer(level) {
 
 function stopTimer(level) {
 
-  if (!running) {
+  if (!running || activePopup !== "") {
 
     return;
 
@@ -427,23 +445,6 @@ function stopTimer(level) {
 }
 
 
-/* FORMAT TIME DIFFERENCE */
-
-function formatDifference(difference) {
-
-  let differenceText = difference.toFixed(1) + "s";
-
-  if (difference > 0) {
-
-    differenceText = "+" + differenceText;
-
-  }
-
-  return differenceText;
-
-}
-
-
 /* LEVEL RESULTS */
 
 function showResult(level) {
@@ -463,7 +464,13 @@ function showResult(level) {
 
   if (level === 5) {
 
+    let taskCompletion = Math.min(colorCount / requiredClicks, 1) * 100;
+
     updateText("result-clicks", colorCount);
+
+    updateText("result-required-clicks", requiredClicks);
+
+    updateText("task-completion", Math.round(taskCompletion) + "%");
 
     updateText("level5-score", Math.round(level5Score) + "%");
 
@@ -479,6 +486,12 @@ function showResult(level) {
 for (let i = 1; i <= 5; i++) {
 
   document.getElementById("start" + i).addEventListener("click", function() {
+
+    if (activePopup !== "") {
+
+      return;
+
+    }
 
     if (i === 4 && !sandReady) {
 
@@ -608,7 +621,7 @@ function updateHourglass(progress, elapsed) {
 
 function watchSand() {
 
-  if (sandWatching) {
+  if (sandWatching || activePopup !== "") {
 
     return;
 
@@ -683,104 +696,122 @@ function watchSand() {
 
 /* LEVEL 5: COLOR HUNT */
 
+
+/* CREATE EIGHT COLOR SQUARES */
+
 function createColors() {
 
   const colorGame = document.getElementById("color-game");
 
   colorGame.innerHTML = "";
 
-  let colors = [];
 
-  let redCount = 0;
+  /* CHECK TASK COMPLETION */
 
-  let blueCount = 0;
+  if (colorCount >= requiredClicks) {
 
+    showColorComplete();
 
-  /* RANDOM COLORS */
-
-  for (let i = 0; i < 8; i++) {
-
-    if (Math.random() < 0.5) {
-
-      colors.push("red");
-
-      redCount++;
-
-    } else {
-
-      colors.push("blue");
-
-      blueCount++;
-
-    }
+    return;
 
   }
 
 
-  /* MAKE SURE BOTH COLORS EXIST */
+  /* SELECT A NEW TARGET POSITION */
 
-  if (redCount === 0) {
+  let newPosition = Math.floor(Math.random() * 8);
 
-    let randomIndex = Math.floor(Math.random() * 8);
+  while (newPosition === targetPosition) {
 
-    colors[randomIndex] = "red";
-
-  }
-
-  if (blueCount === 0) {
-
-    let randomIndex = Math.floor(Math.random() * 8);
-
-    colors[randomIndex] = "blue";
+    newPosition = Math.floor(Math.random() * 8);
 
   }
 
+  targetPosition = newPosition;
 
-  /* CREATE COLOR SQUARES */
+
+  /* SELECT DISTRACTOR COLOR */
+
+  let distractorColor;
+
+  if (targetColor === "red") {
+
+    distractorColor = "blue";
+
+  } else {
+
+    distractorColor = "red";
+
+  }
+
+
+  /* CREATE EIGHT SQUARES */
 
   for (let i = 0; i < 8; i++) {
 
     const square = document.createElement("button");
 
-    let squareColor = colors[i];
+    let squareColor;
 
-    square.className = "color-square " + squareColor;
 
-    square.disabled = !running;
+    /* ONLY ONE TARGET COLOR */
 
-    if (squareColor === "red") {
+    if (i === targetPosition) {
 
-      square.setAttribute("aria-label", "Red square");
+      squareColor = targetColor;
 
     } else {
 
-      square.setAttribute("aria-label", "Blue square");
+      squareColor = distractorColor;
 
     }
 
+    square.className = "color-square " + squareColor;
 
-    /* CLICK THE TARGET COLOR */
+    square.type = "button";
+
+    square.disabled = !running;
+
+    square.setAttribute("aria-label", squareColor + " square");
+
+
+    /* CLICK TARGET COLOR */
 
     square.addEventListener("click", function(event) {
 
       if (
         running &&
         activePopup === "" &&
-        squareColor === targetColor
+        squareColor === targetColor &&
+        colorCount < requiredClicks
       ) {
 
         colorCount++;
 
         updateText("color-count", colorCount);
 
-        createColors();
 
+        /* CHECK TASK COMPLETION */
 
-        /* RESTORE KEYBOARD FOCUS */
+        if (colorCount >= requiredClicks) {
 
-        if (event.detail === 0) {
+          showColorComplete();
 
-          colorGame.children[i].focus();
+          if (event.detail === 0) {
+
+            document.getElementById("stop5").focus();
+
+          }
+
+        } else {
+
+          createColors();
+
+          if (event.detail === 0) {
+
+            colorGame.children[i].focus();
+
+          }
 
         }
 
@@ -791,6 +822,25 @@ function createColors() {
     colorGame.appendChild(square);
 
   }
+
+}
+
+
+/* SHOW TASK COMPLETE MESSAGE */
+
+function showColorComplete() {
+
+  const colorGame = document.getElementById("color-game");
+
+  colorGame.innerHTML = `
+    <div class="color-complete" role="status">
+
+      <h3>✓ TASK COMPLETE!</h3>
+
+      <p>Keep tracking the time...</p>
+
+    </div>
+  `;
 
 }
 
@@ -852,7 +902,7 @@ for (let i = 1; i <= 4; i++) {
 }
 
 
-/* FINAL REPORT BUTTON */
+/* FINAL REPORT */
 
 document.getElementById("see-results").addEventListener("click", function() {
 
@@ -861,31 +911,27 @@ document.getElementById("see-results").addEventListener("click", function() {
 });
 
 
-/* FINAL REPORT */
-
 function showFinalReport() {
 
   let totalAccuracy = 0;
 
   let totalDifference = 0;
 
-  let totalError = 0;
+  let totalAbsoluteError = 0;
 
-  let strongestLevel = 0;
-
-  let weakestLevel = 0;
+  let scores = [];
 
   const bars = document.querySelectorAll(".score-bar");
 
 
-  /* CALCULATE ALL LEVEL SCORES */
+  /* CALCULATE LEVEL PERFORMANCE */
 
   for (let i = 0; i < 5; i++) {
 
     let accuracy = calculateAccuracy(i);
 
 
-    /* LEVEL 5 COMBINED SCORE */
+    /* COMBINED SCORE FOR LEVEL 5 */
 
     if (i === 4) {
 
@@ -893,54 +939,44 @@ function showFinalReport() {
 
     }
 
-    levelScores[i] = accuracy;
+    scores.push(accuracy);
 
     totalAccuracy += accuracy;
 
     totalDifference += differences[i];
 
-    totalError += Math.abs(differences[i]);
+    totalAbsoluteError += Math.abs(differences[i]);
 
 
-    /* DISPLAY PERCENTAGE */
+    /* DISPLAY SCORES */
 
-    updateText(
-      "summary" + (i + 1),
-      Math.round(accuracy) + "%"
-    );
-
-
-    /* DISPLAY TIME DIFFERENCE */
+    updateText("summary" + (i + 1), Math.round(accuracy) + "%");
 
     updateText(
       "summary-error" + (i + 1),
       formatDifference(differences[i])
     );
 
-
-    /* UPDATE PERFORMANCE BAR */
-
     bars[i].style.width = accuracy + "%";
 
+    if (accuracy === 0) {
 
-    /* FIND STRONGEST LEVEL */
+      bars[i].style.visibility = "hidden";
 
-    if (levelScores[i] > levelScores[strongestLevel]) {
+    } else {
 
-      strongestLevel = i;
-
-    }
-
-
-    /* FIND WEAKEST LEVEL */
-
-    if (levelScores[i] < levelScores[weakestLevel]) {
-
-      weakestLevel = i;
+      bars[i].style.visibility = "visible";
 
     }
 
   }
+
+
+  /* DISPLAY COLOR HUNT RESULTS */
+
+  updateText("summary-clicks", colorCount);
+
+  updateText("summary-required-clicks", requiredClicks);
 
 
   /* OVERALL SCORE */
@@ -949,104 +985,122 @@ function showFinalReport() {
 
   updateText("accuracy", Math.round(overallAccuracy) + "%");
 
-  updateText("summary-clicks", colorCount);
-
 
   /* AVERAGE TIME DIFFERENCE */
 
   let averageDifference = totalDifference / 5;
 
+  let averageError = totalAbsoluteError / 5;
 
-  /* AVERAGE ABSOLUTE ERROR */
 
-  let averageError = totalError / 5;
+  /* STRONGEST AND WEAKEST LEVELS */
+
+  let strongestLevel = 0;
+
+  let weakestLevel = 0;
+
+  for (let i = 1; i < scores.length; i++) {
+
+    if (scores[i] > scores[strongestLevel]) {
+
+      strongestLevel = i;
+
+    }
+
+    if (scores[i] < scores[weakestLevel]) {
+
+      weakestLevel = i;
+
+    }
+
+  }
+
+  updateText("strongest-level", levelNames[strongestLevel]);
+
+  updateText("weakest-level", levelNames[weakestLevel]);
 
   updateText("average-error", averageError.toFixed(1) + "s");
 
 
-  /* DISPLAY STRONGEST AND WEAKEST LEVELS */
-
-  let strongestNames = [];
-  let weakestNames = [];
-
-  for (let i = 0; i < 5; i++) {
-
-    if (levelScores[i] === levelScores[strongestLevel]) {
-
-      strongestNames.push(levelNames[i]);
-
-    }
-
-    if (levelScores[i] === levelScores[weakestLevel]) {
-
-      weakestNames.push(levelNames[i]);
-
-    }
-
-  }
-
-  updateText("strongest-level", strongestNames.join(" / "));
-
-  updateText("weakest-level", weakestNames.join(" / "));
-
-
   /* TIMING TENDENCY */
 
-  let tendency = "Balanced";
-
-  let insightDescription = "";
+  let timingTendency = "Balanced";
 
   if (averageDifference < -1) {
 
-    tendency = "Too Early";
-
-    insightDescription =
-      "On average, you stopped " +
-      Math.abs(averageDifference).toFixed(1) +
-      " seconds before your targets. Try giving yourself a little more time before deciding that an interval is over.";
+    timingTendency = "Too Early";
 
   } else if (averageDifference > 1) {
 
-    tendency = "Too Late";
-
-    insightDescription =
-      "On average, you stopped " +
-      averageDifference.toFixed(1) +
-      " seconds after your targets. Try checking whether your first time estimate is closer than you expect.";
-
-  } else {
-
-    tendency = "Balanced";
-
-    insightDescription =
-      "Your early and late estimates were relatively balanced overall. Check your average time error to see how close your individual estimates were.";
+    timingTendency = "Too Late";
 
   }
 
-  updateText("timing-tendency", tendency);
-
-  updateText("timing-insight-description", insightDescription);
+  updateText("timing-tendency", timingTendency);
 
 
-  /* DETERMINE TIME ANIMAL */
+  /* TIME ANIMAL */
 
   let animal = "Owl";
+
+  let emoji = "🦉";
+
+  let title = "THE WISE OWL";
+
+  let description = "Your inner clock is pretty reliable!";
+
+  let tip =
+    "Before checking the clock, try estimating how long everyday activities take, such as walking to class or making coffee.";
+
+
+  /* GENERAL ANIMALS */
 
   if (overallAccuracy >= 90) {
 
     animal = "Owl";
 
+    emoji = "🦉";
+
+    title = "THE WISE OWL";
+
+    description =
+      "You've got a great sense of time! Your timing is consistent across different challenges.";
+
   } else if (averageDifference < -1) {
 
     animal = "Rabbit";
+
+    emoji = "🐰";
+
+    title = "THE QUICK RABBIT";
+
+    description = "You tend to stop a little too early!";
+
+    tip =
+      "When waiting for coffee, brushing your teeth, or taking a short break, try estimating the duration before checking a timer. Notice whether you tend to finish earlier than expected.";
 
   } else if (averageDifference > 1) {
 
     animal = "Turtle";
 
+    emoji = "🐢";
+
+    title = "THE PATIENT TURTLE";
+
+    description = "You tend to wait a little too long!";
+
+    tip =
+      "Before starting a daily task, estimate how long it will take. Compare your estimate with the actual duration afterward to build a more accurate sense of time.";
+
   } else {
 
     animal = "Owl";
+
+    emoji = "🦉";
+
+    title = "THE WISE OWL";
+
+    description = "You have a balanced sense of time!";
 
   }
 
@@ -1057,13 +1111,40 @@ function showFinalReport() {
 
     animal = "Cheetah";
 
+    emoji = "🐆";
+
+    title = "THE SPEEDY CHEETAH";
+
+    description = "You adapt to different speeds quickly!";
+
+    tip =
+      "When watching videos at different playback speeds, estimate how much real time has passed. Compare your estimate with the actual duration.";
+
   } else if (Math.abs(differences[2]) < 0.5) {
 
     animal = "Chameleon";
 
+    emoji = "🦎";
+
+    title = "THE CLEVER CHAMELEON";
+
+    description = "You adapt well to unusual clocks!";
+
+    tip =
+      "During a short walk or a quiet break, try estimating time without relying on your phone or watch. Notice which internal rhythms help you stay consistent.";
+
   } else if (Math.abs(differences[3]) < 0.5) {
 
     animal = "Elephant";
+
+    emoji = "🐘";
+
+    title = "THE MEMORY ELEPHANT";
+
+    description = "You have an excellent memory for time!";
+
+    tip =
+      "Choose a short song segment or a familiar daily activity. Remember how long it lasts, then try to reproduce that duration without looking at a clock.";
 
   } else if (
     Math.abs(differences[4]) < 0.5 &&
@@ -1072,228 +1153,19 @@ function showFinalReport() {
 
     animal = "Cat";
 
-  }
-
-
-  /* PERSONALIZED ANIMAL REPORT */
-
-  showAnimalReport(animal);
-
-
-  /* PERSONALIZED PRACTICE SUGGESTION */
-
-  showPracticeTip(weakestLevel);
-
-
-  /* SHOW FINAL REPORT PAGE */
-
-  showPage("final-report");
-
-}
-
-
-/* PERSONALIZED ANIMAL REPORT */
-
-function showAnimalReport(animal) {
-
-  let emoji = "";
-
-  let title = "";
-
-  let description = "";
-
-  let everydayTip1 = "";
-
-  let everydayTip2 = "";
-
-  let trainingTip1 = "";
-
-  let trainingTip2 = "";
-
-
-  /* RABBIT */
-
-  if (animal === "Rabbit") {
-
-    emoji = "🐰";
-
-    title = "THE QUICK RABBIT";
-
-    description =
-      "In this game, you tended to stop before reaching your target time. Your next challenge is to slow down and give your inner clock a little more time.";
-
-    everydayTip1 =
-      "Give yourself enough time to finish everyday tasks instead of rushing through them.";
-
-    everydayTip2 =
-      "Before moving on to your next activity, take a moment to check whether you have finished what you planned.";
-
-    trainingTip1 =
-      "Try estimating 10 or 30 seconds without looking at a clock.";
-
-    trainingTip2 =
-      "Check your estimate afterward and practice counting at a steady rhythm.";
-
-  }
-
-
-  /* TURTLE */
-
-  else if (animal === "Turtle") {
-
-    emoji = "🐢";
-
-    title = "THE PATIENT TURTLE";
-
-    description =
-      "In this game, you tended to wait longer than the target duration. Try noticing when your first instinct tells you that enough time has passed.";
-
-    everydayTip1 =
-      "Set reminders before appointments, meetings, and deadlines.";
-
-    everydayTip2 =
-      "Compare how long you expect a daily task to take with how long it actually takes.";
-
-    trainingTip1 =
-      "Practice estimating short intervals without checking the time.";
-
-    trainingTip2 =
-      "Compare your first estimate with the actual duration before trying again.";
-
-  }
-
-
-  /* OWL */
-
-  else if (animal === "Owl") {
-
-    emoji = "🦉";
-
-    title = "THE WISE OWL";
-
-    description =
-      "Your overall timing pattern was relatively balanced in this game. Explore your individual level scores to discover where your inner clock works best.";
-
-    everydayTip1 =
-      "Maintain a consistent daily routine to develop a sense of how long familiar activities take.";
-
-    everydayTip2 =
-      "Plan study sessions, work, and breaks using realistic time estimates.";
-
-    trainingTip1 =
-      "Challenge yourself with longer time intervals and fewer visual cues.";
-
-    trainingTip2 =
-      "Estimate the duration of a familiar activity, then compare it with the actual time.";
-
-  }
-
-
-  /* CHEETAH */
-
-  else if (animal === "Cheetah") {
-
-    emoji = "🐆";
-
-    title = "THE SPEEDY CHEETAH";
-
-    description =
-      "You made a particularly accurate estimate in the Playback Speed challenge. You handled a clock that moved at an unfamiliar speed.";
-
-    everydayTip1 =
-      "When your schedule changes, take a moment to adjust your original time estimates.";
-
-    everydayTip2 =
-      "Remember that working faster does not always mean working better. Leave time for checking your work.";
-
-    trainingTip1 =
-      "Try estimating the same time interval while listening to music with different tempos.";
-
-    trainingTip2 =
-      "Practice estimating time without relying on a visible digital timer.";
-
-  }
-
-
-  /* CHAMELEON */
-
-  else if (animal === "Chameleon") {
-
-    emoji = "🦎";
-
-    title = "THE CLEVER CHAMELEON";
-
-    description =
-      "You made a particularly accurate estimate in the Twisted Clock challenge. You successfully adapted to an unfamiliar visual timing cue.";
-
-    everydayTip1 =
-      "Experiment with different time management tools, such as calendars, timers, or written schedules.";
-
-    everydayTip2 =
-      "Create flexible routines that can adapt to different environments and unexpected changes.";
-
-    trainingTip1 =
-      "Practice estimating time without relying on familiar clocks or visual cues.";
-
-    trainingTip2 =
-      "Try maintaining a consistent counting rhythm when your surroundings change.";
-
-  }
-
-
-  /* ELEPHANT */
-
-  else if (animal === "Elephant") {
-
-    emoji = "🐘";
-
-    title = "THE MEMORY ELEPHANT";
-
-    description =
-      "You made a particularly accurate estimate in the Sand Clock challenge. You successfully remembered and reproduced an observed time interval.";
-
-    everydayTip1 =
-      "Use past experiences to estimate how long familiar activities may take.";
-
-    everydayTip2 =
-      "Keep track of the time you spend studying, cooking, or commuting to improve future planning.";
-
-    trainingTip1 =
-      "Observe a short time interval and try to reproduce it without a clock.";
-
-    trainingTip2 =
-      "Repeat the exercise after a short break and compare your estimates.";
-
-  }
-
-
-  /* CAT */
-
-  else if (animal === "Cat") {
-
     emoji = "🐱";
 
     title = "THE FOCUSED CAT";
 
-    description =
-      "You performed particularly well in the Color Hunt challenge. You made an accurate time estimate while completing the color-clicking task.";
+    description = "You can stay focused while multitasking!";
 
-    everydayTip1 =
-      "Set aside distraction-free time for important tasks that require your full attention.";
-
-    everydayTip2 =
-      "Take regular breaks and avoid switching between too many tasks at once.";
-
-    trainingTip1 =
-      "Practice estimating time while completing a simple secondary task.";
-
-    trainingTip2 =
-      "Compare your estimates when focusing on one task and when dividing your attention.";
+    tip =
+      "While doing a simple activity such as organizing your desk or folding clothes, estimate how much time has passed before checking the clock.";
 
   }
 
 
-  /* DISPLAY ANIMAL */
+  /* DISPLAY TIME ANIMAL */
 
   updateText("animal-name", animal);
 
@@ -1303,75 +1175,50 @@ function showAnimalReport(animal) {
 
   updateText("animal-description", description);
 
+  updateText("animal-tip", tip);
 
-  /* DISPLAY PERSONALIZED TIPS */
 
-  updateText("everyday-tip1", everydayTip1);
+  /* PERSONALIZED PRACTICE SUGGESTION */
 
-  updateText("everyday-tip2", everydayTip2);
+  showPracticeTip(weakestLevel);
 
-  updateText("training-tip1", trainingTip1);
-
-  updateText("training-tip2", trainingTip2);
+  showPage("final-report");
 
 }
 
 
-/* PERSONALIZED PRACTICE SUGGESTION */
+/* HOW TO IMPROVE */
 
 function showPracticeTip(weakestLevel) {
 
   let practiceTip = "";
-
-
-  /* INNER CLOCK */
 
   if (weakestLevel === 0) {
 
     practiceTip =
       "Focus on Inner Clock. Try estimating 10 seconds without any visual reference, then gradually increase the duration.";
 
-  }
-
-
-  /* PLAYBACK SPEED */
-
-  else if (weakestLevel === 1) {
+  } else if (weakestLevel === 1) {
 
     practiceTip =
       "Focus on Playback Speed. Practice converting between displayed time and real time when a clock runs faster or slower.";
 
-  }
-
-
-  /* TWISTED CLOCK */
-
-  else if (weakestLevel === 2) {
+  } else if (weakestLevel === 2) {
 
     practiceTip =
       "Focus on Twisted Clock. Try developing a steady internal rhythm instead of relying entirely on the movement of a clock hand.";
 
-  }
-
-
-  /* SAND CLOCK */
-
-  else if (weakestLevel === 3) {
+  } else if (weakestLevel === 3) {
 
     practiceTip =
       "Focus on Sand Clock. Observe a short interval, remember how long it feels, and try to reproduce it without a visible timer.";
 
-  }
-
-
-  /* COLOR HUNT */
-
-  else if (weakestLevel === 4) {
+  } else if (weakestLevel === 4) {
 
     if (colorCount < requiredClicks) {
 
       practiceTip =
-        "Focus on Color Hunt. Try completing at least five correct clicks while keeping track of the target duration.";
+        "Focus on Color Hunt. Practice completing the required color clicks while keeping track of the target duration.";
 
     } else {
 
@@ -1411,7 +1258,11 @@ function returnHome() {
 
   colorCount = 0;
 
+  requiredClicks = 5;
+
   targetColor = "red";
+
+  targetPosition = -1;
 
   level5Score = 0;
 
@@ -1421,30 +1272,13 @@ function returnHome() {
 
   differences = [0, 0, 0, 0, 0];
 
-  levelScores = [0, 0, 0, 0, 0];
-
-
-  /* RESET COLOR HUNT */
-
-  updateText("color-count", "0");
-
-  updateText("result-clicks", "0");
-
-  updateText("level5-score", "0%");
-
-
-  /* RESET SAND CLOCK */
-
-  document.getElementById("start4").textContent = "START →";
+  updateText("start4", "START →");
 
   document.getElementById("start4").disabled = false;
 
-  document.getElementById("timer4").textContent = "READY";
+  updateText("timer4", "READY");
 
   document.getElementById("timer4").style.opacity = "1";
-
-
-  /* RESET TWISTED CLOCK */
 
   document.querySelector(".clock-hand").style.transform =
     "rotate(0deg)";
@@ -1455,59 +1289,21 @@ function returnHome() {
 
   showPage("home");
 
-  quitTrigger = null;
-
 }
 
 
 /* QUIT CONFIRMATION */
 
-function showQuitConfirmation(trigger) {
+for (let i = 1; i <= 5; i++) {
 
-  quitTrigger = trigger;
+  document.getElementById("quit" + i).addEventListener("click", function() {
 
-  showPopup("quit-confirmation");
-
-  document.getElementById("keep-playing").focus();
-
-}
-
-
-/* QUIT BUTTONS */
-
-const quitButtons = document.querySelectorAll(
-  ".result-content .quit-button"
-);
-
-for (let i = 0; i < quitButtons.length; i++) {
-
-  quitButtons[i].addEventListener("click", function() {
-
-    showQuitConfirmation(quitButtons[i]);
+    showPopup("quit-popup");
 
   });
 
 }
 
-
-/* KEEP PLAYING */
-
-document.getElementById("keep-playing").addEventListener("click", function() {
-
-  closePopups();
-
-  if (quitTrigger) {
-
-    quitTrigger.focus();
-
-  }
-
-  quitTrigger = null;
-
-});
-
-
-/* CONFIRM QUIT */
 
 document.getElementById("confirm-quit").addEventListener("click", function() {
 
@@ -1516,7 +1312,14 @@ document.getElementById("confirm-quit").addEventListener("click", function() {
 });
 
 
-/* LOGO - RETURN TO HOME */
+document.getElementById("cancel-quit").addEventListener("click", function() {
+
+  closePopups();
+
+});
+
+
+/* LOGO NAVIGATION */
 
 const logos = document.querySelectorAll(".logo");
 
@@ -1526,7 +1329,19 @@ for (let i = 0; i < logos.length; i++) {
 
     event.preventDefault();
 
-    returnHome();
+    if (currentPage === "home") {
+
+      closePopups();
+
+    } else if (currentPage === "final-report") {
+
+      returnHome();
+
+    } else {
+
+      showPopup("quit-popup");
+
+    }
 
   });
 
@@ -1542,36 +1357,27 @@ document.getElementById("play-again").addEventListener("click", function() {
 });
 
 
-/* SPACEBAR CONTROLS */
+/* SPACEBAR CONTROL */
 
 document.addEventListener("keydown", function(event) {
 
-  if (event.code !== "Space" && event.key !== " ") {
+  if (event.code !== "Space") {
 
     return;
 
   }
 
 
-  /* ALLOW SCROLLING ON FINAL REPORT */
+  /* ALLOW NORMAL KEYBOARD NAVIGATION IN FOOTER */
 
-  if (currentPage === "final-report" && activePopup === "") {
+  if (event.target.closest(".footer-links")) {
 
-    if (document.activeElement !== document.getElementById("play-again")) {
-
-      return;
-
-    }
+    return;
 
   }
 
 
-  /* PREVENT DEFAULT BUTTON ACTIVATION */
-
   event.preventDefault();
-
-
-  /* PREVENT REPEATED ACTIONS */
 
   if (event.repeat) {
 
@@ -1580,30 +1386,22 @@ document.addEventListener("keydown", function(event) {
   }
 
 
-  /* QUIT CONFIRMATION */
+  /* QUIT POPUP */
 
-  if (activePopup === "quit-confirmation") {
+  if (activePopup === "quit-popup") {
 
-    document.getElementById("keep-playing").click();
+    document.getElementById("cancel-quit").click();
 
     return;
 
   }
 
 
-  /* CLOSE INSTRUCTION POPUPS */
+  /* INSTRUCTION POPUPS */
 
   if (activePopup !== "") {
 
-    const closeButton = document.querySelector(
-      "#" + activePopup + " .close-button"
-    );
-
-    if (closeButton) {
-
-      closeButton.click();
-
-    }
+    closePopups();
 
     return;
 
@@ -1621,23 +1419,9 @@ document.addEventListener("keydown", function(event) {
   }
 
 
-  /* FINAL REPORT */
-
-  if (currentPage === "final-report") {
-
-    document.getElementById("play-again").click();
-
-    return;
-
-  }
-
-
   /* GAME LEVELS */
 
   if (currentPage === "level" + currentLevel) {
-
-
-    /* DO NOTHING WHILE WATCHING THE HOURGLASS */
 
     if (sandWatching) {
 
@@ -1645,27 +1429,13 @@ document.addEventListener("keydown", function(event) {
 
     }
 
-
-    /* STOP THE TIMER */
-
     if (running) {
 
       document.getElementById("stop" + currentLevel).click();
 
     } else {
 
-
-      /* START THE TIMER */
-
-      const startButton = document.getElementById(
-        "start" + currentLevel
-      );
-
-      if (!startButton.disabled) {
-
-        startButton.click();
-
-      }
+      document.getElementById("start" + currentLevel).click();
 
     }
 
@@ -1674,7 +1444,7 @@ document.addEventListener("keydown", function(event) {
   }
 
 
-  /* LEVEL RESULT PAGES */
+  /* LEVEL RESULTS */
 
   if (currentPage === "result" + currentLevel) {
 
@@ -1688,69 +1458,48 @@ document.addEventListener("keydown", function(event) {
 
     }
 
-  }
-
-});
-
-
-/* PREVENT SPACEBAR ACTIVATION ON KEY RELEASE */
-
-document.addEventListener("keyup", function(event) {
-
-  if (event.code === "Space" || event.key === " ") {
-
-    if (currentPage !== "final-report" || activePopup !== "") {
-
-      event.preventDefault();
-
-    }
-
-  }
-
-});
-
-
-/* QUIT POPUP KEYBOARD CONTROLS */
-
-document.addEventListener("keydown", function(event) {
-
-  if (activePopup !== "quit-confirmation") {
-
     return;
 
   }
 
 
-  /* ESCAPE TO KEEP PLAYING */
+  /* FINAL REPORT */
 
-  if (event.key === "Escape") {
+  if (currentPage === "final-report") {
 
-    event.preventDefault();
-
-    document.getElementById("keep-playing").click();
+    document.getElementById("play-again").click();
 
   }
 
+});
 
-  /* KEEP TAB FOCUS INSIDE THE QUIT POPUP */
 
-  if (event.key === "Tab") {
+/* PREVENT SPACEBAR FROM ACTIVATING COLOR SQUARES */
 
-    const keepPlaying = document.getElementById("keep-playing");
+document.addEventListener("keyup", function(event) {
 
-    const confirmQuit = document.getElementById("confirm-quit");
+  if (event.target.closest(".footer-links")) {
+
+    return;
+
+  }
+
+  if (event.code === "Space") {
 
     event.preventDefault();
 
-    if (document.activeElement === keepPlaying) {
+  }
 
-      confirmQuit.focus();
+});
 
-    } else {
 
-      keepPlaying.focus();
+/* ESCAPE KEY */
 
-    }
+document.addEventListener("keydown", function(event) {
+
+  if (event.key === "Escape" && activePopup !== "") {
+
+    closePopups();
 
   }
 

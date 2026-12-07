@@ -1,3 +1,4 @@
+
 /* GOOGLE FONTS */
 
 @import url('https://fonts.googleapis.com/css2?family=Silkscreen:wght@400;700&family=VT323&display=swap');
@@ -268,7 +269,7 @@ button:focus-visible {
 }
 
 
-/* TWISTED CLOCK */
+/* LEVEL 3: TWISTED CLOCK */
 
 .clock {
   width: 160px;
@@ -291,18 +292,18 @@ button:focus-visible {
 }
 
 
-/* SAND CLOCK */
+/* LEVEL 4: SAND CLOCK */
 
 .hourglass {
   display: flex;
   justify-content: center;
   align-items: center;
-  margin: 1rem;
+  margin: 0;
 }
 
 .hourglass-svg {
   display: block;
-  width: 180px;
+  width: 150px;
   height: auto;
   max-width: 100%;
 }
@@ -344,10 +345,11 @@ button:focus-visible {
 }
 
 
-/* COLOR HUNT */
+/* LEVEL 5: COLOR HUNT */
 
 .target-color {
   font-size: 2rem;
+  margin: 0;
 }
 
 #target-color {
@@ -369,12 +371,12 @@ button:focus-visible {
 #color-game {
   width: 100%;
   max-width: 900px;
-  min-height: 200px;
+  min-height: 100px;
   display: grid;
   grid-template-columns: repeat(8, minmax(0, 1fr));
   align-items: center;
   gap: 1.5rem;
-  margin: 1.5rem 0;
+  margin: 0;
 }
 
 .color-square {
@@ -401,8 +403,8 @@ button:focus-visible {
 }
 
 .color-square:disabled {
-  cursor: default;
   opacity: 1;
+  cursor: default;
 }
 
 .color-square:disabled:active {
@@ -410,9 +412,70 @@ button:focus-visible {
   box-shadow: 3px 3px 0 var(--dark);
 }
 
-#level5-score {
-  color: var(--pink);
-  font-weight: bold;
+
+/* COLOR TASK COMPLETE */
+
+.color-complete {
+  grid-column: 1 / -1;
+  text-align: center;
+}
+
+.color-complete h3 {
+  font-size: 2.5rem;
+  color: var(--dark);
+  margin: 0 0 0.5rem;
+}
+
+.color-complete p {
+  font-size: 1.5rem;
+  margin: 0;
+}
+
+
+/* LEVEL 3, LEVEL 4 AND LEVEL 5 LAYOUT */
+
+#level3 .game-content,
+#level4 .game-content,
+#level5 .game-content {
+  min-height: calc(100vh - 82px);
+  justify-content: space-between;
+  padding: 2rem 2rem 2.5rem;
+  gap: 1rem;
+}
+
+#level3 .game-content h2,
+#level4 .game-content h2,
+#level5 .game-content h2 {
+  margin: 0;
+}
+
+#level3 .target-time,
+#level4 .target-time,
+#level5 .target-time {
+  margin: 0;
+}
+
+#level3 .clock,
+#level4 .hourglass,
+#level5 #color-game {
+  margin: 0;
+  flex-shrink: 0;
+}
+
+#level3 .timer,
+#level4 .timer,
+#level5 .timer {
+  margin: 0;
+}
+
+#level3 .game-content > button,
+#level4 .game-content > button,
+#level5 .game-content > button {
+  margin: 0;
+}
+
+#level5 .target-color {
+  margin: 0;
 }
 
 
@@ -435,13 +498,13 @@ button:focus-visible {
 .popup-content {
   width: 100%;
   max-width: 520px;
+  max-height: 90vh;
+  overflow-y: auto;
   background-color: var(--cream);
   border: 4px solid var(--dark);
   box-shadow: 8px 8px 0 var(--pink);
   padding: 2.5rem 2rem;
   text-align: center;
-  max-height: 90vh;
-  overflow-y: auto;
 }
 
 .popup-content h2 {
@@ -457,33 +520,6 @@ button:focus-visible {
 
 .close-button {
   margin-top: 1rem;
-}
-
-
-/* QUIT CONFIRMATION */
-
-#quit-confirmation {
-  z-index: 20;
-}
-
-#quit-confirmation .result-buttons {
-  flex-wrap: wrap;
-}
-
-#keep-playing {
-  background-color: var(--pink);
-  color: var(--white);
-}
-
-#confirm-quit {
-  background-color: var(--white);
-  color: var(--dark);
-}
-
-#keep-playing:hover,
-#confirm-quit:hover {
-  background-color: var(--yellow);
-  color: var(--dark);
 }
 
 
@@ -516,6 +552,11 @@ button:focus-visible {
   margin: 0.4rem;
 }
 
+#level5-score {
+  color: var(--pink);
+  font-weight: bold;
+}
+
 
 /* RESULT BUTTONS */
 
@@ -542,6 +583,25 @@ button:focus-visible {
 }
 
 
+/* QUIT CONFIRMATION */
+
+#confirm-quit {
+  background-color: var(--white);
+  color: var(--dark);
+}
+
+#cancel-quit {
+  background-color: var(--pink);
+  color: var(--white);
+}
+
+#confirm-quit:hover,
+#cancel-quit:hover {
+  background-color: var(--yellow);
+  color: var(--dark);
+}
+
+
 /* FINAL REPORT */
 
 .report-content {
@@ -552,16 +612,10 @@ button:focus-visible {
 }
 
 .report-content > h1 {
-  font-size: 3rem;
+  font-size: 2.8rem;
+  color: var(--pink);
   margin-bottom: 3rem;
 }
-
-.report-content h2 {
-  font-size: 2.2rem;
-}
-
-
-/* ANIMAL AND OVERALL SCORE */
 
 .report-summary {
   display: grid;
@@ -583,35 +637,44 @@ button:focus-visible {
 
 .animal-result h2,
 .accuracy-result h2 {
-  font-size: 2rem;
-  margin-bottom: 1rem;
+  font-size: 1.8rem;
+  margin-bottom: 1.5rem;
 }
 
 #animal-image p {
-  font-size: 5rem;
-  margin: 0.5rem;
+  font-size: 4rem;
+  line-height: 1;
+  margin: 0.5rem 0;
 }
 
 #animal-name {
   font-size: 2rem;
-  margin-bottom: 0;
+  margin-top: 0.5rem;
+  margin-bottom: 0.5rem;
+}
+
+#animal-description {
+  font-size: 1.2rem;
+  line-height: 1.4;
+  color: var(--dark);
+  text-align: center;
+  margin: 0.5rem 0 0;
+  max-width: 100%;
+}
+
+#animal-title {
+  display: none;
 }
 
 #accuracy {
   font-family: "VT323", monospace;
   font-size: 6rem;
-  line-height: 1;
   color: var(--pink);
-  margin: 1.5rem 0;
-}
-
-.completed-text {
-  font-size: 1.4rem;
-  margin: 0;
+  margin: auto 0;
 }
 
 
-/* PERFORMANCE SECTION */
+/* LEVEL PERFORMANCE */
 
 .level-summary {
   border: 3px solid var(--dark);
@@ -622,89 +685,84 @@ button:focus-visible {
 
 .level-summary h2 {
   font-size: 2.2rem;
-  margin-bottom: 1rem;
-}
-
-.performance-description {
-  font-size: 1.5rem;
   margin-bottom: 2rem;
 }
 
-.level-score {
-  margin-bottom: 1.8rem;
+.performance-item {
   text-align: left;
+  margin-bottom: 1.5rem;
 }
 
-.score-heading {
-  display: flex;
-  justify-content: space-between;
+.performance-item:last-child {
+  margin-bottom: 0;
+}
+
+.performance-item h3 {
+  font-size: 1.6rem;
+  margin-bottom: 0.5rem;
+}
+
+.level-score {
+  display: grid;
+  grid-template-columns: 40px minmax(0, 1fr) 70px;
   align-items: center;
   gap: 1rem;
   margin-bottom: 0.5rem;
 }
 
-.score-heading p {
-  font-size: 1.7rem;
+.level-score p {
+  font-size: 1.5rem;
   margin: 0;
 }
 
-.score-track {
-  width: 100%;
-  height: 24px;
-  background-color: #F0ECE8;
-  border: 2px solid var(--dark);
+.level-score p:last-child {
+  text-align: right;
 }
 
 .score-bar {
-  height: 100%;
-  width: 0;
+  height: 18px;
+  border: 2px solid var(--dark);
   background-color: var(--blue);
-  transition: width 0.5s;
+  max-width: 100%;
 }
 
-.level-score:nth-of-type(2) .score-bar {
+.performance-item:nth-of-type(2) .score-bar {
   background-color: var(--yellow);
 }
 
-.level-score:nth-of-type(3) .score-bar {
+.performance-item:nth-of-type(3) .score-bar {
   background-color: var(--pink);
 }
 
-.level-score:nth-of-type(4) .score-bar {
+.performance-item:nth-of-type(4) .score-bar {
   background-color: var(--green);
 }
 
-.level-score:nth-of-type(5) .score-bar {
+.performance-item:nth-of-type(5) .score-bar {
   background-color: var(--purple);
 }
 
 .score-detail {
   font-size: 1.3rem;
-  margin: 0.4rem 0 0;
-}
-
-.score-explanation {
-  font-size: 1.3rem;
-  border-top: 2px dashed var(--dark);
-  padding-top: 1.5rem;
-  margin-bottom: 0;
+  margin: 0.3rem 0;
 }
 
 
-/* TIMING INSIGHTS */
+/* TIME INSIGHTS */
 
-.timing-insights {
-  border: 3px solid var(--dark);
+.report-insights {
   background-color: var(--white);
+  border: 3px solid var(--dark);
   padding: 2rem;
   margin-bottom: 3rem;
 }
 
-.timing-insights h2 {
+.report-insights h2 {
+  font-size: 2.2rem;
   margin-bottom: 2rem;
 }
 
-.insights-grid {
+.insight-grid {
   display: grid;
   grid-template-columns: 1fr 1fr;
   gap: 1.5rem;
@@ -713,177 +771,127 @@ button:focus-visible {
 .insight-item {
   background-color: var(--cream);
   border: 2px solid var(--dark);
-  padding: 1.5rem 1rem;
+  padding: 1.5rem;
 }
 
 .insight-item h3 {
-  font-size: 1.5rem;
-  margin-bottom: 0.8rem;
+  font-size: 1.4rem;
+  margin-bottom: 1rem;
 }
 
 .insight-item p {
-  font-size: 2rem;
-  line-height: 1.2;
-  margin: 0;
-}
-
-#timing-tendency,
-#average-error {
-  color: #B52E70;
-}
-
-#timing-insight-description {
-  font-size: 1.5rem;
-  margin: 2rem 0 0;
-}
-
-
-/* ANIMAL PERSONALITY */
-
-.report-message {
-  margin-bottom: 3rem;
-  padding: 1rem;
-}
-
-.report-message h2 {
-  font-size: 2.8rem;
-  color: var(--pink);
-  margin-bottom: 1.5rem;
-}
-
-.report-message p {
   font-size: 1.8rem;
-  line-height: 1.5;
+  color: var(--dark);
   margin: 0;
 }
 
+.insight-item:nth-child(1) {
+  background-color: var(--green);
+}
+
+.insight-item:nth-child(2) {
+  background-color: var(--yellow);
+}
+
+.insight-item:nth-child(3) {
+  background-color: var(--blue);
+}
+
+.insight-item:nth-child(4) {
+  background-color: var(--purple);
+}
 
 /* HOW TO IMPROVE */
 
 .improvement-section {
-  margin-bottom: 3rem;
-}
-
-.improvement-section > h2 {
-  font-size: 2.5rem;
-  margin-bottom: 1rem;
-}
-
-.improvement-intro {
-  font-size: 1.6rem;
-  margin-bottom: 2rem;
-}
-
-.improvement-grid {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 2rem;
-}
-
-.everyday-tips,
-.training-tips {
+  background-color: var(--white);
   border: 3px solid var(--dark);
-  box-shadow: 5px 5px 0 var(--dark);
   padding: 2rem;
-}
-
-.everyday-tips {
-  background-color: var(--yellow);
-}
-
-.training-tips {
-  background-color: var(--blue);
-}
-
-.tip-icon {
-  font-size: 3rem;
-  line-height: 1;
-  margin: 0 0 1rem;
-}
-
-.everyday-tips h3,
-.training-tips h3 {
-  font-size: 2rem;
-  margin-bottom: 1.5rem;
-}
-
-.everyday-tips ul,
-.training-tips ul {
-  padding-left: 1.5rem;
-  margin: 0;
+  margin-bottom: 2rem;
   text-align: left;
 }
 
-.everyday-tips li,
-.training-tips li {
-  font-size: 1.5rem;
-  line-height: 1.4;
-  margin-bottom: 1rem;
-}
-
-.everyday-tips li:last-child,
-.training-tips li:last-child {
-  margin-bottom: 0;
-}
-
-
-/* PERSONALIZED PRACTICE SUGGESTION */
-
-.practice-suggestion {
-  background-color: var(--green);
-  border: 3px solid var(--dark);
-  padding: 1.5rem 2rem;
-  margin-top: 2rem;
-}
-
-.practice-suggestion h3 {
-  font-size: 2rem;
-  margin-bottom: 1rem;
-}
-
-.practice-suggestion p {
-  font-size: 1.5rem;
-  margin: 0;
-}
-
-
-/* DID YOU KNOW */
-
-.time-fact {
-  background-color: var(--purple);
-  border: 3px solid var(--dark);
-  padding: 2rem;
-  margin-bottom: 2rem;
-}
-
-.time-fact h2 {
+.improvement-section h2 {
   font-size: 2.2rem;
+  text-align: center;
+  background-color: var(--pink);
+  color: var(--dark);
+  padding: 1rem;
+  margin: -2rem -2rem 2rem;
+  border-bottom: 3px solid var(--dark);
+}
+
+.improvement-section h3 {
+  font-size: 1.8rem;
+  margin-bottom: 0.5rem;
+}
+
+.improvement-section p {
+  font-size: 1.5rem;
+  margin-top: 0;
   margin-bottom: 1.5rem;
 }
 
-.time-fact p {
-  font-size: 1.5rem;
-  line-height: 1.5;
-}
-
-.time-fact p:last-child {
+.improvement-section p:last-child {
   margin-bottom: 0;
 }
 
-
-/* REPORT NOTE */
-
 .report-note {
   font-size: 1.2rem;
-  color: #615B64;
-  line-height: 1.4;
-  max-width: 650px;
-  margin: 2rem auto;
+  margin-bottom: 2rem;
 }
 
 #play-again {
-  font-size: 1.2rem;
-  margin: 1rem 0 2rem;
+  margin-bottom: 2rem;
+}
+
+
+/* FOOTER */
+
+.page-footer {
+  background-color: var(--dark);
+  color: var(--white);
+  text-align: center;
+  padding: 2rem;
+}
+
+.page-footer h2 {
+  font-size: 1.8rem;
+  margin-bottom: 1rem;
+}
+
+.footer-links {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 1rem 2rem;
+  margin-bottom: 1.5rem;
+}
+
+.footer-links a {
+  font-family: "VT323", monospace;
+  font-size: 1.3rem;
+  color: var(--pink);
+  text-decoration: underline;
+}
+
+.footer-links a:hover {
+  color: var(--yellow);
+}
+
+.footer-links a:focus-visible {
+  outline: 2px solid var(--pink);
+  outline-offset: 4px;
+}
+
+.footer-credit {
+  border-top: 1px solid #59535E;
+  padding-top: 1rem;
+}
+
+.footer-credit p {
+  font-size: 1.1rem;
+  margin: 0.3rem 0;
 }
 
 
@@ -992,7 +1000,7 @@ button:focus-visible {
   /* SAND CLOCK */
 
   .hourglass-svg {
-    width: 135px;
+    width: 115px;
   }
 
 
@@ -1005,6 +1013,8 @@ button:focus-visible {
   #color-game {
     grid-template-columns: repeat(8, minmax(0, 1fr));
     gap: 0.35rem;
+    min-height: 80px;
+    margin: 0;
   }
 
   .color-square {
@@ -1013,6 +1023,27 @@ button:focus-visible {
     aspect-ratio: 1 / 1;
     border-width: 2px;
     box-shadow: 2px 2px 0 var(--dark);
+  }
+
+  .color-complete h3 {
+    font-size: 2rem;
+  }
+
+  .color-complete p {
+    font-size: 1.3rem;
+  }
+
+
+  /* LEVEL 3, LEVEL 4 AND LEVEL 5 */
+
+  #level3 .game-content,
+  #level4 .game-content,
+  #level5 .game-content {
+    min-height: calc(100vh - 80px);
+    min-height: calc(100svh - 80px);
+    padding: 1.5rem 1rem 2rem;
+    gap: 0.8rem;
+    justify-content: space-between;
   }
 
 
@@ -1069,85 +1100,73 @@ button:focus-visible {
 
   /* FINAL REPORT */
 
+  .report-summary {
+    grid-template-columns: 1fr;
+  }
+
   .report-content {
     padding: 2rem 1rem;
   }
 
   .report-content > h1 {
     font-size: 2.2rem;
-    margin-bottom: 2rem;
-  }
-
-  .report-content h2 {
-    font-size: 2rem;
-  }
-
-  .report-summary {
-    grid-template-columns: 1fr;
-    gap: 1.5rem;
-    margin-bottom: 2rem;
   }
 
   .animal-result,
   .accuracy-result {
     padding: 1.5rem;
+    min-height: 230px;
   }
 
   .animal-result h2,
   .accuracy-result h2 {
-    font-size: 1.8rem;
+    font-size: 1.5rem;
   }
 
-  #animal-image p {
-    font-size: 4rem;
-  }
-
-  #animal-name {
-    font-size: 1.8rem;
+  #animal-description {
+    font-size: 1.1rem;
   }
 
   #accuracy {
-    font-size: 5rem;
-  }
-
-  .completed-text {
-    font-size: 1.3rem;
+    font-size: 4rem;
   }
 
 
-  /* PERFORMANCE SECTION */
+  /* PERFORMANCE BARS */
 
   .level-summary {
-    padding: 1.2rem;
-    margin-bottom: 2rem;
+    padding: 1rem;
   }
 
-  .performance-description {
+  .level-summary h2 {
+    font-size: 1.8rem;
+  }
+
+  .level-score {
+    grid-template-columns: 30px minmax(0, 1fr) 55px;
+    gap: 0.5rem;
+  }
+
+  .level-score p {
     font-size: 1.3rem;
   }
 
-  .score-heading p {
-    font-size: 1.4rem;
-  }
-
-  .score-track {
-    height: 20px;
-  }
-
-  .score-detail,
-  .score-explanation {
+  .score-detail {
     font-size: 1.2rem;
   }
 
 
-  /* TIMING INSIGHTS */
+  /* TIME INSIGHTS */
 
-  .timing-insights {
-    padding: 1.2rem;
-    margin-bottom: 2rem;
+  .report-insights {
+    padding: 1rem;
   }
 
-  .insights-grid {
+  .report-insights h2 {
+    font-size: 1.8rem;
+  }
+
+  .insight-grid {
     grid-template-columns: 1fr;
     gap: 1rem;
   }
@@ -1156,93 +1175,138 @@ button:focus-visible {
     padding: 1rem;
   }
 
-  .insight-item h3 {
-    font-size: 1.4rem;
-  }
-
-  .insight-item p {
-    font-size: 1.8rem;
-  }
-
-  #timing-insight-description {
-    font-size: 1.3rem;
-  }
-
-
-  /* ANIMAL PERSONALITY */
-
-  .report-message {
-    margin-bottom: 2rem;
-  }
-
-  .report-message h2 {
-    font-size: 2.2rem;
-  }
-
-  .report-message p {
-    font-size: 1.5rem;
-  }
-
 
   /* HOW TO IMPROVE */
 
   .improvement-section {
-    margin-bottom: 2rem;
-  }
-
-  .improvement-intro {
-    font-size: 1.4rem;
-  }
-
-  .improvement-grid {
-    grid-template-columns: 1fr;
-    gap: 1.5rem;
-  }
-
-  .everyday-tips,
-  .training-tips {
     padding: 1.5rem;
   }
 
-  .everyday-tips h3,
-  .training-tips h3 {
-    font-size: 1.8rem;
+  .improvement-section h2 {
+  font-size: 1.8rem;
+  margin: -1.5rem -1.5rem 1.5rem;
+}
+
+  .improvement-section h3 {
+    font-size: 1.5rem;
   }
 
-  .everyday-tips li,
-  .training-tips li {
-    font-size: 1.4rem;
-  }
-
-  .practice-suggestion {
-    padding: 1.5rem;
-  }
-
-  .practice-suggestion h3 {
-    font-size: 1.8rem;
-  }
-
-  .practice-suggestion p {
-    font-size: 1.4rem;
+  .improvement-section p {
+    font-size: 1.3rem;
   }
 
 
-  /* DID YOU KNOW */
+  /* FOOTER */
 
-  .time-fact {
-    padding: 1.5rem;
+  .page-footer {
+    padding: 1.5rem 1rem;
   }
 
-  .time-fact p {
-    font-size: 1.4rem;
+  .page-footer h2 {
+    font-size: 1.5rem;
   }
 
-  .report-note {
-    font-size: 1.1rem;
+  .footer-links {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
   }
 
-  #play-again {
+  .footer-links a {
+    font-size: 1.2rem;
+  }
+
+  .footer-credit p {
     font-size: 1rem;
+  }
+
+}
+
+
+/* SHORT SCREEN HEIGHT */
+
+@media (max-height: 750px) {
+
+  #level3 .game-content,
+  #level4 .game-content,
+  #level5 .game-content {
+    padding-top: 1rem;
+    padding-bottom: 1.5rem;
+    gap: 0.5rem;
+  }
+
+  #level3 .game-content h2,
+  #level4 .game-content h2,
+  #level5 .game-content h2 {
+    font-size: 2.4rem;
+  }
+
+  #level3 .target-time,
+  #level4 .target-time,
+  #level5 .target-time {
+    font-size: 1.8rem;
+  }
+
+  #level3 .clock {
+    width: 120px;
+    height: 120px;
+  }
+
+  #level3 .clock-hand {
+    height: 50px;
+  }
+
+  #level4 .hourglass-svg {
+    width: 110px;
+  }
+
+  #level5 .target-color {
+    font-size: 1.6rem;
+  }
+
+  #level5 #color-game {
+    min-height: 80px;
+  }
+
+  #level5 .color-square {
+    max-width: 70px;
+  }
+
+  #level3 .timer,
+  #level4 .timer,
+  #level5 .timer {
+    padding: 1rem 3rem;
+  }
+
+  #level3 .timer p,
+  #level4 .timer p,
+  #level5 .timer p {
+    font-size: 4.5rem;
+  }
+
+  #level3 .game-content > button,
+  #level4 .game-content > button,
+  #level5 .game-content > button {
+    padding: 0.8rem 2rem;
+  }
+
+}
+
+
+/* REDUCED MOTION */
+
+@media (prefers-reduced-motion: reduce) {
+
+  button {
+    transition: none;
+  }
+
+  button:active {
+    transform: none;
+  }
+
+  .timer p {
+    transition: none;
   }
 
 }

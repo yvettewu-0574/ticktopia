@@ -1,15 +1,19 @@
+
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
   <meta charset="UTF-8" />
   <meta http-equiv="X-UA-Compatible" content="IE=edge" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
   <title>Ticktopia</title>
+
   <meta name="description" content="Five interactive challenges to test your sense of time." />
 
   <link rel="stylesheet" href="styles/normalize.css" />
   <link rel="stylesheet" href="styles/styles.css" />
+
   <script src="scripts/scripts.js" defer></script>
 </head>
 
@@ -18,36 +22,93 @@
   <!-- HOME PAGE -->
 
   <section id="home" class="page">
+
     <header class="page-header">
       <a class="logo" href="#home">TICKTOPIA</a>
       <button class="help-button" id="help-home">?</button>
     </header>
 
     <div class="home-content">
+
       <h1>TICKTOPIA</h1>
+
       <p>5 challenges. No clocks to trust. Just your instincts.</p>
+
       <button id="play-button">LET'S PLAY →</button>
+
     </div>
+
+
+    <!-- FOOTER -->
+
+    <footer class="page-footer">
+
+      <h2>PROJECT DOCUMENTATION</h2>
+
+      <nav class="footer-links" aria-label="Project documentation">
+
+        <a href="docs/proposal.pdf" target="_blank" rel="noopener">
+          Proposal
+        </a>
+
+        <a href="docs/wireframe.pdf" target="_blank" rel="noopener">
+          Wireframe
+        </a>
+
+        <a href="docs/design-documentation.pdf" target="_blank" rel="noopener">
+          Design Documentation
+        </a>
+
+        <a href="docs/ux-report.pdf" target="_blank" rel="noopener">
+          UX Report
+        </a>
+
+        <a href="docs/ai-use-report.pdf" target="_blank" rel="noopener">
+          AI Use Report
+        </a>
+
+      </nav>
+
+      <div class="footer-credit">
+
+        <p>Designed &amp; Developed by Yvette Wu</p>
+
+        <p>Boston University · CM 523 · Fall 2026</p>
+
+      </div>
+
+    </footer>
+
   </section>
 
 
   <!-- HOW TO PLAY -->
 
   <div id="how-to-play" class="popup">
+
     <div class="popup-content">
+
       <h2>HOW TO PLAY</h2>
+
       <p>Take on 5 fun challenges to test your sense of time!</p>
+
       <p>Each level has its own instructions, so just follow along and trust your instincts.</p>
+
+      <p>You can click the main buttons or press the spacebar to continue.</p>
+
       <p>Discover how well you and time get along!</p>
-      <p>Use the spacebar to continue, start, or stop. Click color squares with your mouse or touch screen.</p>
+
       <button class="close-button">GOT IT!</button>
+
     </div>
+
   </div>
 
 
   <!-- LEVEL 1: INNER CLOCK -->
 
   <section id="level1" class="page">
+
     <header class="page-header">
       <a class="logo" href="#home">TICKTOPIA</a>
       <p class="level-number">LEVEL 1/5</p>
@@ -55,6 +116,7 @@
     </header>
 
     <div class="game-content">
+
       <h2>LEVEL 1 Inner Clock</h2>
 
       <p class="target-time">
@@ -66,15 +128,20 @@
       </div>
 
       <button id="start1">START →</button>
+
       <button id="stop1">NOW!</button>
+
     </div>
+
   </section>
 
 
   <!-- LEVEL 1 INSTRUCTIONS -->
 
   <div id="instruction1" class="popup">
+
     <div class="popup-content">
+
       <h2>① Inner Clock</h2>
 
       <p>Press START to begin. The timer will gradually fade away.</p>
@@ -82,37 +149,50 @@
       <p>Press NOW! when you think you've reached the target time.</p>
 
       <button class="close-button">GOT IT!</button>
+
     </div>
+
   </div>
 
 
   <!-- LEVEL 1 RESULT -->
 
   <section id="result1" class="page">
+
     <header class="page-header">
       <a class="logo" href="#home">TICKTOPIA</a>
       <p class="level-number">LEVEL 1/5</p>
     </header>
 
     <div class="result-content">
+
       <h2>LEVEL 1 Complete!</h2>
+
       <p>Your Time:</p>
+
       <h1 id="time1">0s</h1>
 
-      <p>Target: <span id="result-target1">0</span>s</p>
+      <p>Target: <span id="result-target1">10</span>s</p>
+
       <p>Difference: <span id="difference1">0s</span></p>
 
       <div class="result-buttons">
+
         <button id="quit1" class="quit-button">QUIT</button>
+
         <button id="next1">NEXT LEVEL →</button>
+
       </div>
+
     </div>
+
   </section>
 
 
   <!-- LEVEL 2: PLAYBACK SPEED -->
 
   <section id="level2" class="page">
+
     <header class="page-header">
       <a class="logo" href="#home">TICKTOPIA</a>
       <p class="level-number">LEVEL 2/5</p>
@@ -120,6 +200,7 @@
     </header>
 
     <div class="game-content">
+
       <h2>LEVEL 2 Playback Speed</h2>
 
       <p class="target-time">
@@ -127,23 +208,30 @@
       </p>
 
       <div class="timer">
+
         <p class="speed">
           SPEED: <span id="speed2">2.0</span>X
         </p>
 
         <p id="timer2">00:00</p>
+
       </div>
 
       <button id="start2">START →</button>
+
       <button id="stop2">NOW!</button>
+
     </div>
+
   </section>
 
 
   <!-- LEVEL 2 INSTRUCTIONS -->
 
   <div id="instruction2" class="popup">
+
     <div class="popup-content">
+
       <h2>② Playback Speed</h2>
 
       <p>
@@ -162,37 +250,50 @@
       </p>
 
       <button class="close-button">GOT IT!</button>
+
     </div>
+
   </div>
 
 
   <!-- LEVEL 2 RESULT -->
 
   <section id="result2" class="page">
+
     <header class="page-header">
       <a class="logo" href="#home">TICKTOPIA</a>
       <p class="level-number">LEVEL 2/5</p>
     </header>
 
     <div class="result-content">
+
       <h2>LEVEL 2 Complete!</h2>
+
       <p>Your Time:</p>
+
       <h1 id="time2">0s</h1>
 
-      <p>Target: <span id="result-target2">0</span>s</p>
+      <p>Target: <span id="result-target2">6</span>s</p>
+
       <p>Difference: <span id="difference2">0s</span></p>
 
       <div class="result-buttons">
+
         <button id="quit2" class="quit-button">QUIT</button>
+
         <button id="next2">NEXT LEVEL →</button>
+
       </div>
+
     </div>
+
   </section>
 
 
   <!-- LEVEL 3: TWISTED CLOCK -->
 
   <section id="level3" class="page">
+
     <header class="page-header">
       <a class="logo" href="#home">TICKTOPIA</a>
       <p class="level-number">LEVEL 3/5</p>
@@ -200,6 +301,7 @@
     </header>
 
     <div class="game-content">
+
       <h2>LEVEL 3 Twisted Clock</h2>
 
       <p class="target-time">
@@ -215,15 +317,20 @@
       </div>
 
       <button id="start3">START →</button>
+
       <button id="stop3">NOW!</button>
+
     </div>
+
   </section>
 
 
   <!-- LEVEL 3 INSTRUCTIONS -->
 
   <div id="instruction3" class="popup">
+
     <div class="popup-content">
+
       <h2>③ Twisted Clock</h2>
 
       <p>Its hand completes a full circle in just 20 seconds.</p>
@@ -234,37 +341,50 @@
       </p>
 
       <button class="close-button">GOT IT!</button>
+
     </div>
+
   </div>
 
 
   <!-- LEVEL 3 RESULT -->
 
   <section id="result3" class="page">
+
     <header class="page-header">
       <a class="logo" href="#home">TICKTOPIA</a>
       <p class="level-number">LEVEL 3/5</p>
     </header>
 
     <div class="result-content">
+
       <h2>LEVEL 3 Complete!</h2>
+
       <p>Your Time:</p>
+
       <h1 id="time3">0s</h1>
 
-      <p>Target: <span id="result-target3">0</span>s</p>
+      <p>Target: <span id="result-target3">15</span>s</p>
+
       <p>Difference: <span id="difference3">0s</span></p>
 
       <div class="result-buttons">
+
         <button id="quit3" class="quit-button">QUIT</button>
+
         <button id="next3">NEXT LEVEL →</button>
+
       </div>
+
     </div>
+
   </section>
 
 
   <!-- LEVEL 4: SAND CLOCK -->
 
   <section id="level4" class="page">
+
     <header class="page-header">
       <a class="logo" href="#home">TICKTOPIA</a>
       <p class="level-number">LEVEL 4/5</p>
@@ -272,11 +392,15 @@
     </header>
 
     <div class="game-content">
+
       <h2>LEVEL 4 Sand Clock</h2>
 
       <p class="target-time">
         Your Target: <span id="target4">Hidden</span>
       </p>
+
+
+      <!-- HOURGLASS -->
 
       <div class="hourglass">
 
@@ -288,7 +412,9 @@
         >
 
           <defs>
+
             <clipPath id="hourglass-clip">
+
               <path d="
                 M 40 25
                 H 160
@@ -301,7 +427,9 @@
                 Q 40 75 40 25
                 Z
               " />
+
             </clipPath>
+
           </defs>
 
           <path
@@ -336,12 +464,19 @@
             />
 
             <g id="sand-stream">
+
               <rect class="sand-grain" x="98" y="135" width="4" height="5" />
+
               <rect class="sand-grain" x="100" y="150" width="3" height="4" />
+
               <rect class="sand-grain" x="97" y="165" width="4" height="4" />
+
               <rect class="sand-grain" x="100" y="180" width="3" height="5" />
+
               <rect class="sand-grain" x="98" y="195" width="4" height="4" />
+
               <rect class="sand-grain" x="99" y="210" width="3" height="5" />
+
             </g>
 
           </g>
@@ -373,15 +508,20 @@
       </div>
 
       <button id="start4">START →</button>
+
       <button id="stop4">NOW!</button>
+
     </div>
+
   </section>
 
 
   <!-- LEVEL 4 INSTRUCTIONS -->
 
   <div id="instruction4" class="popup">
+
     <div class="popup-content">
+
       <h2>④ Sand Clock</h2>
 
       <p>
@@ -398,37 +538,50 @@
       <p>Press NOW! when you think the time is up.</p>
 
       <button class="close-button">GOT IT!</button>
+
     </div>
+
   </div>
 
 
   <!-- LEVEL 4 RESULT -->
 
   <section id="result4" class="page">
+
     <header class="page-header">
       <a class="logo" href="#home">TICKTOPIA</a>
       <p class="level-number">LEVEL 4/5</p>
     </header>
 
     <div class="result-content">
+
       <h2>LEVEL 4 Complete!</h2>
+
       <p>Your Time:</p>
+
       <h1 id="time4">0s</h1>
 
-      <p>Target: <span id="result-target4">0</span>s</p>
+      <p>Target: <span id="result-target4">15</span>s</p>
+
       <p>Difference: <span id="difference4">0s</span></p>
 
       <div class="result-buttons">
+
         <button id="quit4" class="quit-button">QUIT</button>
+
         <button id="next4">NEXT LEVEL →</button>
+
       </div>
+
     </div>
+
   </section>
 
 
   <!-- LEVEL 5: COLOR HUNT -->
 
   <section id="level5" class="page">
+
     <header class="page-header">
       <a class="logo" href="#home">TICKTOPIA</a>
       <p class="level-number">LEVEL 5/5</p>
@@ -436,86 +589,118 @@
     </header>
 
     <div class="game-content">
+
       <h2>LEVEL 5 Color Hunt</h2>
 
       <p class="target-time">
-        Your Target: <span id="target5">15</span>s
+        Your Target: <span id="target5">12</span>s
       </p>
 
       <p class="target-color">
+
         Color: <span id="target-color" class="red">Red</span>
 
         <span class="click-counter">
-          | Clicks: <span id="color-count">0</span>/5
+
+          | Clicks:
+          <span id="color-count">0</span>/<span id="required-clicks">6</span>
+
         </span>
+
       </p>
 
-      <div id="color-game">
-        <button class="color-square red" aria-label="Red square"></button>
-        <button class="color-square blue" aria-label="Blue square"></button>
-        <button class="color-square red" aria-label="Red square"></button>
-        <button class="color-square blue" aria-label="Blue square"></button>
-        <button class="color-square blue" aria-label="Blue square"></button>
-        <button class="color-square red" aria-label="Red square"></button>
-        <button class="color-square blue" aria-label="Blue square"></button>
-        <button class="color-square red" aria-label="Red square"></button>
-      </div>
+      <div id="color-game"></div>
 
       <div class="timer">
         <p id="timer5">00:00</p>
       </div>
 
       <button id="start5">START →</button>
+
       <button id="stop5">NOW!</button>
+
     </div>
+
   </section>
 
 
   <!-- LEVEL 5 INSTRUCTIONS -->
 
   <div id="instruction5" class="popup">
+
     <div class="popup-content">
+
       <h2>⑤ Color Hunt</h2>
 
-      <p>Your target color is randomly selected: red or blue.</p>
-
       <p>
-        Click at least 5 squares of the target color while keeping track of time.
-        Each correct click reshuffles all eight squares.
+        Find and click the square in your target color
+        while keeping track of time.
       </p>
 
-      <p>Both your timing and correct clicks affect your score.</p>
+      <p>
+        Each correct click moves the target to a new position.
+        Complete the required clicks to make the squares disappear.
+      </p>
 
-      <p>Press NOW! when you think the target time has passed.</p>
+      <p>
+        Press NOW! when you think the target time has passed.
+      </p>
+
+      <p>
+        Both your timing accuracy and task completion affect your score.
+      </p>
 
       <button class="close-button">GOT IT!</button>
+
     </div>
+
   </div>
 
 
   <!-- LEVEL 5 RESULT -->
 
   <section id="result5" class="page">
+
     <header class="page-header">
       <a class="logo" href="#home">TICKTOPIA</a>
       <p class="level-number">LEVEL 5/5</p>
     </header>
 
     <div class="result-content">
+
       <h2>LEVEL 5 Complete!</h2>
+
       <p>Your Time:</p>
+
       <h1 id="time5">0s</h1>
 
-      <p>Target: <span id="result-target5">0</span>s</p>
+      <p>Target: <span id="result-target5">12</span>s</p>
+
       <p>Difference: <span id="difference5">0s</span></p>
-      <p>Correct Clicks: <span id="result-clicks">0</span></p>
-      <p>Level Score: <span id="level5-score">0%</span></p>
+
+      <p>
+        Correct Clicks:
+        <span id="result-clicks">0</span>/<span id="result-required-clicks">6</span>
+      </p>
+
+      <p>
+        Task Completion: <span id="task-completion">0%</span>
+      </p>
+
+      <p>
+        Level Score: <span id="level5-score">0%</span>
+      </p>
 
       <div class="result-buttons">
+
         <button id="quit5" class="quit-button">QUIT</button>
+
         <button id="see-results">SEE RESULT →</button>
+
       </div>
+
     </div>
+
   </section>
 
 
@@ -532,7 +717,7 @@
       <h1>Your Time Perception Report</h1>
 
 
-      <!-- ANIMAL AND OVERALL SCORE -->
+      <!-- REPORT SUMMARY -->
 
       <div class="report-summary">
 
@@ -546,6 +731,10 @@
 
           <h3 id="animal-name">Owl</h3>
 
+          <h2 id="animal-title" hidden></h2>
+
+          <p id="animal-description"></p>
+
         </div>
 
         <div class="accuracy-result">
@@ -553,10 +742,6 @@
           <h2>Overall Score</h2>
 
           <p id="accuracy">0%</p>
-
-          <p class="completed-text">
-            5 / 5 Challenges Completed
-          </p>
 
         </div>
 
@@ -569,22 +754,18 @@
 
         <h2>Your Performance</h2>
 
-        <p class="performance-description">
-          See how you performed across all five challenges.
-        </p>
+        <div class="performance-item">
 
+          <h3>01 Inner Clock</h3>
 
-        <!-- LEVEL 1 -->
+          <div class="level-score">
 
-        <div class="level-score">
+            <p>L1</p>
 
-          <div class="score-heading">
-            <p>L1 — Inner Clock</p>
-            <p id="summary1">0%</p>
-          </div>
-
-          <div class="score-track">
             <div class="score-bar"></div>
+
+            <p id="summary1">0%</p>
+
           </div>
 
           <p class="score-detail">
@@ -593,18 +774,18 @@
 
         </div>
 
+        <div class="performance-item">
 
-        <!-- LEVEL 2 -->
+          <h3>02 Playback Speed</h3>
 
-        <div class="level-score">
+          <div class="level-score">
 
-          <div class="score-heading">
-            <p>L2 — Playback Speed</p>
-            <p id="summary2">0%</p>
-          </div>
+            <p>L2</p>
 
-          <div class="score-track">
             <div class="score-bar"></div>
+
+            <p id="summary2">0%</p>
+
           </div>
 
           <p class="score-detail">
@@ -613,18 +794,18 @@
 
         </div>
 
+        <div class="performance-item">
 
-        <!-- LEVEL 3 -->
+          <h3>03 Twisted Clock</h3>
 
-        <div class="level-score">
+          <div class="level-score">
 
-          <div class="score-heading">
-            <p>L3 — Twisted Clock</p>
-            <p id="summary3">0%</p>
-          </div>
+            <p>L3</p>
 
-          <div class="score-track">
             <div class="score-bar"></div>
+
+            <p id="summary3">0%</p>
+
           </div>
 
           <p class="score-detail">
@@ -633,18 +814,18 @@
 
         </div>
 
+        <div class="performance-item">
 
-        <!-- LEVEL 4 -->
+          <h3>04 Sand Clock</h3>
 
-        <div class="level-score">
+          <div class="level-score">
 
-          <div class="score-heading">
-            <p>L4 — Sand Clock</p>
-            <p id="summary4">0%</p>
-          </div>
+            <p>L4</p>
 
-          <div class="score-track">
             <div class="score-bar"></div>
+
+            <p id="summary4">0%</p>
+
           </div>
 
           <p class="score-detail">
@@ -653,184 +834,160 @@
 
         </div>
 
+        <div class="performance-item">
 
-        <!-- LEVEL 5 -->
+          <h3>05 Color Hunt</h3>
 
-        <div class="level-score">
+          <div class="level-score">
 
-          <div class="score-heading">
-            <p>L5 — Color Hunt</p>
-            <p id="summary5">0%</p>
-          </div>
+            <p>L5</p>
 
-          <div class="score-track">
             <div class="score-bar"></div>
+
+            <p id="summary5">0%</p>
+
           </div>
 
           <p class="score-detail">
-            Time Difference: <span id="summary-error5">0s</span>
-            | Correct Clicks: <span id="summary-clicks">0</span>
+
+            Time Difference:
+            <span id="summary-error5">0s</span>
+
+            | Correct Clicks:
+            <span id="summary-clicks">0</span>/<span id="summary-required-clicks">6</span>
+
           </p>
 
         </div>
 
-        <p class="score-explanation">
-          Your overall score is the average of all five level scores.
-          Color Hunt includes both timing accuracy and correct clicks.
-        </p>
-
       </div>
 
 
-      <!-- TIMING INSIGHTS -->
+      <!-- TEST INSIGHTS -->
 
-      <div class="timing-insights">
+      <div class="report-insights">
 
-        <h2>Your Timing Insights</h2>
+        <h2>Your Time Insights</h2>
 
-        <div class="insights-grid">
-
-          <div class="insight-item">
-            <h3>Timing Tendency</h3>
-            <p id="timing-tendency">Balanced</p>
-          </div>
+        <div class="insight-grid">
 
           <div class="insight-item">
-            <h3>Average Time Error</h3>
-            <p id="average-error">0s</p>
-          </div>
 
-          <div class="insight-item">
             <h3>Strongest Challenge</h3>
+
             <p id="strongest-level">Inner Clock</p>
+
           </div>
 
           <div class="insight-item">
-            <h3>Needs Practice</h3>
-            <p id="weakest-level">Sand Clock</p>
+
+            <h3>Room for Improvement</h3>
+
+            <p id="weakest-level">Color Hunt</p>
+
+          </div>
+
+          <div class="insight-item">
+
+            <h3>Average Time Error</h3>
+
+            <p id="average-error">0s</p>
+
+          </div>
+
+          <div class="insight-item">
+
+            <h3>Timing Tendency</h3>
+
+            <p id="timing-tendency">Balanced</p>
+
           </div>
 
         </div>
 
-        <p id="timing-insight-description"></p>
-
       </div>
 
 
-      <!-- PERSONALIZED ANIMAL DESCRIPTION -->
-
-      <div class="report-message">
-
-        <h2 id="animal-title">THE WISE OWL</h2>
-
-        <p id="animal-description">
-          You have a balanced sense of time in this game!
-        </p>
-
-      </div>
-
-
-      <!-- HOW TO IMPROVE -->
+      <!-- IMPROVEMENT SUGGESTIONS -->
 
       <div class="improvement-section">
 
         <h2>How to Improve</h2>
 
-        <p class="improvement-intro">
-          Take what you've learned beyond the game.
+        <h3>Practice Your Timing</h3>
+
+        <p id="practice-tip">
+          Practice estimating short periods of time without a clock.
         </p>
 
-        <div class="improvement-grid">
+        <h3>Try It in Daily Life</h3>
 
-          <div class="everyday-tips">
-
-            <p class="tip-icon" aria-hidden="true">📅</p>
-
-            <h3>Everyday Tips</h3>
-
-            <ul>
-              <li id="everyday-tip1"></li>
-              <li id="everyday-tip2"></li>
-            </ul>
-
-          </div>
-
-          <div class="training-tips">
-
-            <p class="tip-icon" aria-hidden="true">⏱️</p>
-
-            <h3>Train Your Inner Clock</h3>
-
-            <ul>
-              <li id="training-tip1"></li>
-              <li id="training-tip2"></li>
-            </ul>
-
-          </div>
-
-        </div>
-
-        <div class="practice-suggestion">
-
-          <h3>Your Next Challenge</h3>
-
-          <p id="practice-tip"></p>
-
-        </div>
-
-      </div>
-
-
-      <!-- TIME PERCEPTION FACT -->
-
-      <div class="time-fact">
-
-        <h2>DID YOU KNOW?</h2>
-
-        <p>
-          Time doesn't always feel the same.
-          When you're having fun, time may seem to fly.
-          When you're waiting or feeling bored,
-          it may seem to slow down.
-        </p>
-
-        <p>
-          Your attention, emotions, and surroundings
-          can influence how you experience time.
+        <p id="animal-tip">
+          Estimate how long everyday activities take before checking the time.
         </p>
 
       </div>
-
-
-      <!-- DISCLAIMER -->
 
       <p class="report-note">
-        Ticktopia is designed for entertainment and self-reflection.
-        Your results reflect your performance in this game,
-        not a scientific assessment of your personality
-        or time management abilities.
+        Ticktopia is a playful exploration of time perception,
+        not a scientific or medical assessment.
       </p>
 
       <button id="play-again">PLAY AGAIN →</button>
 
     </div>
 
+
+    <!-- FOOTER -->
+
+    <footer class="page-footer">
+
+      <h2>PROJECT DOCUMENTATION</h2>
+
+      <nav class="footer-links" aria-label="Project documentation">
+
+        <a href="docs/proposal.pdf" target="_blank" rel="noopener">
+          Proposal
+        </a>
+
+        <a href="docs/wireframe.pdf" target="_blank" rel="noopener">
+          Wireframe
+        </a>
+
+        <a href="docs/design-documentation.pdf" target="_blank" rel="noopener">
+          Design Documentation
+        </a>
+
+        <a href="docs/ux-report.pdf" target="_blank" rel="noopener">
+          UX Report
+        </a>
+
+        <a href="docs/ai-use-report.pdf" target="_blank" rel="noopener">
+          AI Use Report
+        </a>
+
+      </nav>
+
+      <div class="footer-credit">
+
+        <p>Designed &amp; Developed by Yvette Wu</p>
+
+        <p>Boston University · CM 523 · Fall 2026</p>
+
+      </div>
+
+    </footer>
+
   </section>
 
 
   <!-- QUIT CONFIRMATION -->
 
-  <div
-    id="quit-confirmation"
-    class="popup"
-    role="dialog"
-    aria-modal="true"
-    aria-labelledby="quit-title"
-  >
+  <div id="quit-popup" class="popup">
 
     <div class="popup-content">
 
-      <h2 id="quit-title">QUIT GAME?</h2>
+      <h2>QUIT GAME?</h2>
 
       <p>Are you sure you want to quit?</p>
 
@@ -838,9 +995,9 @@
 
       <div class="result-buttons">
 
-        <button id="confirm-quit">QUIT</button>
+        <button id="confirm-quit" class="quit-button">QUIT</button>
 
-        <button id="keep-playing">KEEP PLAYING</button>
+        <button id="cancel-quit">KEEP PLAYING</button>
 
       </div>
 
@@ -849,4 +1006,5 @@
   </div>
 
 </body>
+
 </html>
