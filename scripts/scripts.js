@@ -480,11 +480,13 @@ function setupLevel(level) {
 
     targets[3] = sandDuration;
 
-    updateText("timer4", "READY");
+    updateText("timer4", "00:00");
 
     updateText("start4", "START →");
 
     document.getElementById("start4").disabled = false;
+
+    updateSandStatus("ready");
 
     resetHourglass();
 
@@ -572,6 +574,15 @@ function startTimer(level) {
   document.getElementById("timer" + level).textContent = "00:00";
 
   document.getElementById("timer" + level).style.opacity = "1";
+
+
+  /* SHOW SAND CLOCK TIMER */
+
+  if (level === 4) {
+
+    updateSandStatus("timing");
+
+  }
 
 
   /* ENABLE COLOR SQUARES */
@@ -765,6 +776,67 @@ for (let i = 1; i <= 5; i++) {
 /* LEVEL 4: SAND CLOCK */
 
 
+/* UPDATE SAND CLOCK STATUS */
+
+function updateSandStatus(stage) {
+
+  const status = document.getElementById("sand-status");
+
+  const timerBox = document.getElementById("sand-timer");
+
+
+  /* BEFORE WATCHING THE HOURGLASS */
+
+  if (stage === "ready") {
+
+    status.textContent = "Press START to watch the sand.";
+
+    status.hidden = false;
+
+    timerBox.hidden = true;
+
+  }
+
+
+  /* WHILE WATCHING THE HOURGLASS */
+
+  else if (stage === "watching") {
+
+    status.textContent = "Watch the hourglass...";
+
+    status.hidden = false;
+
+    timerBox.hidden = true;
+
+  }
+
+
+  /* AFTER THE HOURGLASS FINISHES */
+
+  else if (stage === "finished") {
+
+    status.textContent = "Try to recreate the same duration.";
+
+    status.hidden = false;
+
+    timerBox.hidden = true;
+
+  }
+
+
+  /* WHILE RECREATING THE DURATION */
+
+  else if (stage === "timing") {
+
+    status.hidden = true;
+
+    timerBox.hidden = false;
+
+  }
+
+}
+
+
 /* RESET HOURGLASS */
 
 function resetHourglass() {
@@ -888,7 +960,7 @@ function watchSand() {
 
   startButton.textContent = "WATCHING...";
 
-  timer.textContent = "WATCH";
+  updateSandStatus("watching");
 
   let watchStart = performance.now();
 
@@ -933,6 +1005,8 @@ function watchSand() {
       startButton.disabled = false;
 
       startButton.textContent = "START →";
+
+      updateSandStatus("finished");
 
     }
 
@@ -1773,9 +1847,11 @@ function returnHome() {
 
   document.getElementById("start4").disabled = false;
 
-  updateText("timer4", "READY");
+  updateText("timer4", "00:00");
 
   document.getElementById("timer4").style.opacity = "1";
+
+  updateSandStatus("ready");
 
   document.querySelector(".clock-hand").style.transform =
     "rotate(0deg)";

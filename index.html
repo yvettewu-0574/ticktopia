@@ -11,30 +11,29 @@
 
   <link rel="icon" type="image/png" href="images/favicon.png">
 
+  <!-- Website Description -->
 
-<!-- Website Description -->
+  <meta name="description" content="Think you have a good sense of time? Take on five interactive challenges, test your instincts, and discover your Time Animal!">
 
-<meta name="description" content="Think you have a good sense of time? Take on five interactive challenges, test your instincts, and discover your Time Animal!">
+  <!-- Open Graph -->
 
-<!-- Open Graph -->
+  <meta property="og:title" content="Ticktopia — Time Is Your Playground">
 
-<meta property="og:title" content="Ticktopia — Time Is Your Playground">
+  <meta property="og:description" content="Think you have a good sense of time? Take on five interactive challenges, test your instincts, and discover your Time Animal!">
 
-<meta property="og:description" content="Think you have a good sense of time? Take on five interactive challenges, test your instincts, and discover your Time Animal!">
+  <meta property="og:type" content="website">
 
-<meta property="og:type" content="website">
+  <meta property="og:url" content="https://yvettewu-0574.github.io/ticktopia/">
 
-<meta property="og:url" content="https://yvettewu-0574.github.io/ticktopia/">
+  <meta property="og:image" content="https://yvettewu-0574.github.io/ticktopia/images/og-image.png">
 
-<meta property="og:image" content="https://yvettewu-0574.github.io/ticktopia/images/og-image.png">
+  <meta property="og:image:width" content="1200">
 
-<meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
 
-<meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Ticktopia pixel-art title and five time challenge icons on a cream background.">
 
-<meta property="og:image:alt" content="Ticktopia pixel-art title and five time challenge icons on a cream background.">
-
-<meta property="og:site_name" content="Ticktopia">
+  <meta property="og:site_name" content="Ticktopia">
 
   <link rel="stylesheet" href="styles/normalize.css" />
   <link rel="stylesheet" href="styles/styles.css" />
@@ -596,8 +595,18 @@
 
       </div>
 
-      <div class="timer">
-        <p id="timer4">READY</p>
+
+      <!-- SAND CLOCK STATUS -->
+
+      <p id="sand-status" role="status">
+        Press START to watch the sand.
+      </p>
+
+
+      <!-- SAND CLOCK TIMER -->
+
+      <div class="timer" id="sand-timer" hidden>
+        <p id="timer4">00:00</p>
       </div>
 
       <button id="start4">START →</button>

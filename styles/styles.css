@@ -368,6 +368,29 @@ button:focus-visible {
   display: inline-block;
 }
 
+
+/* SAND CLOCK STATUS */
+
+#sand-status {
+  font-family: "VT323", monospace;
+  font-size: 2rem;
+  line-height: 1.3;
+  color: var(--dark);
+  text-align: center;
+  max-width: 500px;
+  margin: 0;
+  padding: 1rem;
+  background-color: transparent;
+  border: none;
+  box-shadow: none;
+  cursor: default;
+}
+
+#sand-status[hidden],
+#sand-timer[hidden] {
+  display: none;
+}
+
 #start4:disabled {
   opacity: 0.6;
   cursor: default;
@@ -611,7 +634,6 @@ button:focus-visible {
 
 .quit-button:hover {
   background-color: var(--yellow);
-  color: var(--dark);
 }
 
 
@@ -1044,6 +1066,12 @@ button:focus-visible {
     width: 115px;
   }
 
+  #sand-status {
+    font-size: 1.6rem;
+    padding: 0.5rem;
+    max-width: 100%;
+  }
+
 
   /* COLOR HUNT */
 
@@ -1299,6 +1327,11 @@ button:focus-visible {
 
   #level4 .hourglass-svg {
     width: 110px;
+  }
+
+  #sand-status {
+    font-size: 1.6rem;
+    padding: 0.5rem;
   }
 
   #level5 .target-color {
