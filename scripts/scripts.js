@@ -1277,13 +1277,31 @@ function showFinalReport() {
 
   /* TIMING TENDENCY */
 
+  let earlyCount = 0;
+
+  let lateCount = 0;
+
+  for (let i = 0; i < differences.length; i++) {
+
+    if (differences[i] < -0.5) {
+
+      earlyCount++;
+
+    } else if (differences[i] > 0.5) {
+
+      lateCount++;
+
+    }
+
+  }
+
   let timingTendency = "Balanced";
 
-  if (averageDifference < -1) {
+  if (earlyCount >= 3) {
 
     timingTendency = "Too Early";
 
-  } else if (averageDifference > 1) {
+  } else if (lateCount >= 3) {
 
     timingTendency = "Too Late";
 
@@ -1292,143 +1310,367 @@ function showFinalReport() {
   updateText("timing-tendency", timingTendency);
 
 
-  /* TIME ANIMAL */
+  /* TIME ANIMAL PROFILES */
 
-  let animal = "Owl";
+  const animalProfiles = {
 
-  let emoji = "🦉";
+    Owl: {
 
-  let title = "THE WISE OWL";
+      emoji: "🦉",
 
-  let description = "Your inner clock is pretty reliable!";
+      title: "THE WISE OWL",
 
-  let tip =
-    "Before checking the clock, try estimating how long everyday activities take, such as walking to class or making coffee.";
+      description:
+        "You have a balanced sense of time!",
+
+      tip:
+        "Before checking the clock, try estimating how long everyday activities take, such as walking to class or making coffee."
+
+    },
+
+    Rabbit: {
+
+      emoji: "🐰",
+
+      title: "THE QUICK RABBIT",
+
+      description:
+        "You tend to stop a little too early!",
+
+      tip:
+        "When waiting for coffee, brushing your teeth, or taking a short break, try estimating the duration before checking a timer. Notice whether you tend to finish earlier than expected."
+
+    },
+
+    Turtle: {
+
+      emoji: "🐢",
+
+      title: "THE PATIENT TURTLE",
+
+      description:
+        "You tend to wait a little too long!",
+
+      tip:
+        "Before starting a daily task, estimate how long it will take. Compare your estimate with the actual duration afterward to build a more accurate sense of time."
+
+    },
+
+    Cheetah: {
+
+      emoji: "🐆",
+
+      title: "THE SPEEDY CHEETAH",
+
+      description:
+        "You adapt to different speeds quickly!",
+
+      tip:
+        "When watching videos at different playback speeds, estimate how much real time has passed. Compare your estimate with the actual duration."
+
+    },
+
+    Chameleon: {
+
+      emoji: "🦎",
+
+      title: "THE CLEVER CHAMELEON",
+
+      description:
+        "You adapt well to unusual clocks!",
+
+      tip:
+        "During a short walk or a quiet break, try estimating time without relying on your phone or watch. Notice which internal rhythms help you stay consistent."
+
+    },
+
+    Elephant: {
+
+      emoji: "🐘",
+
+      title: "THE MEMORY ELEPHANT",
+
+      description:
+        "You have an excellent memory for time!",
+
+      tip:
+        "Choose a short song segment or a familiar daily activity. Remember how long it lasts, then try to reproduce that duration without looking at a clock."
+
+    },
+
+    Cat: {
+
+      emoji: "🐱",
+
+      title: "THE FOCUSED CAT",
+
+      description:
+        "You can stay focused while multitasking!",
+
+      tip:
+        "While doing a simple activity such as organizing your desk or folding clothes, estimate how much time has passed before checking the clock."
+
+    }
+
+  };
 
 
-  /* GENERAL ANIMALS */
+  /* SPECIAL ANIMAL REQUIREMENTS */
 
-  if (overallAccuracy >= 90) {
+  const specialAnimals = [
 
-    animal = "Owl";
+    {
+      name: "Cheetah",
+      index: 1,
+      threshold: 0.5,
+      completed: true
+    },
 
-    emoji = "🦉";
+    {
+      name: "Chameleon",
+      index: 2,
+      threshold: 0.7,
+      completed: true
+    },
 
-    title = "THE WISE OWL";
+    {
+      name: "Elephant",
+      index: 3,
+      threshold: 0.8,
+      completed: true
+    },
 
-    description =
-      "You've got a great sense of time! Your timing is consistent across different challenges.";
+    {
+      name: "Cat",
+      index: 4,
+      threshold: 1.0,
+      completed: colorCount >= requiredClicks
+    }
 
-  } else if (averageDifference < -1) {
+  ];
 
-    animal = "Rabbit";
 
-    emoji = "🐰";
+  /* FIND QUALIFIED SPECIAL ANIMALS */
 
-    title = "THE QUICK RABBIT";
+  let qualifiedAnimals = [];
 
-    description = "You tend to stop a little too early!";
+  for (let i = 0; i < specialAnimals.length; i++) {
 
-    tip =
-      "When waiting for coffee, brushing your teeth, or taking a short break, try estimating the duration before checking a timer. Notice whether you tend to finish earlier than expected.";
+    let candidate = specialAnimals[i];
 
-  } else if (averageDifference > 1) {
+    let error = Math.abs(differences[candidate.index]);
 
-    animal = "Turtle";
+    if (
+      error <= candidate.threshold &&
+      candidate.completed
+    ) {
 
-    emoji = "🐢";
+      qualifiedAnimals.push({
 
-    title = "THE PATIENT TURTLE";
+        name: candidate.name,
 
-    description = "You tend to wait a little too long!";
+        score: scores[candidate.index],
 
-    tip =
-      "Before starting a daily task, estimate how long it will take. Compare your estimate with the actual duration afterward to build a more accurate sense of time.";
+        relativeError: error / candidate.threshold
 
-  } else {
+      });
 
-    animal = "Owl";
-
-    emoji = "🦉";
-
-    title = "THE WISE OWL";
-
-    description = "You have a balanced sense of time!";
+    }
 
   }
 
 
-  /* SPECIAL ANIMALS */
+  /* COMPARE SPECIAL ANIMAL PERFORMANCE */
 
-  if (Math.abs(differences[1]) < 0.5) {
+  qualifiedAnimals.sort(function(a, b) {
 
-    animal = "Cheetah";
+    if (b.score !== a.score) {
 
-    emoji = "🐆";
+      return b.score - a.score;
 
-    title = "THE SPEEDY CHEETAH";
+    }
 
-    description = "You adapt to different speeds quickly!";
+    return a.relativeError - b.relativeError;
 
-    tip =
-      "When watching videos at different playback speeds, estimate how much real time has passed. Compare your estimate with the actual duration.";
+  });
 
-  } else if (Math.abs(differences[2]) < 0.5) {
 
-    animal = "Chameleon";
+  /* CHECK OVERALL CONSISTENCY */
 
-    emoji = "🦎";
+  let highestScore = Math.max(...scores);
 
-    title = "THE CLEVER CHAMELEON";
+  let lowestScore = Math.min(...scores);
 
-    description = "You adapt well to unusual clocks!";
+  let scoreRange = highestScore - lowestScore;
 
-    tip =
-      "During a short walk or a quiet break, try estimating time without relying on your phone or watch. Notice which internal rhythms help you stay consistent.";
+  let consistentPerformance =
+    overallAccuracy >= 90 &&
+    lowestScore >= 80 &&
+    scoreRange <= 15;
 
-  } else if (Math.abs(differences[3]) < 0.5) {
 
-    animal = "Elephant";
+  /* SELECT TIME ANIMAL */
 
-    emoji = "🐘";
+  let animal = "Owl";
 
-    title = "THE MEMORY ELEPHANT";
 
-    description = "You have an excellent memory for time!";
+  /* STRONG AND CONSISTENT OVERALL PERFORMANCE */
 
-    tip =
-      "Choose a short song segment or a familiar daily activity. Remember how long it lasts, then try to reproduce that duration without looking at a clock.";
+  if (consistentPerformance) {
 
-  } else if (
-    Math.abs(differences[4]) < 0.5 &&
-    colorCount >= requiredClicks
-  ) {
+    animal = "Owl";
 
-    animal = "Cat";
+    animalProfiles.Owl.description =
+      "You've got a great sense of time! Your timing is consistent across different challenges.";
 
-    emoji = "🐱";
+  }
 
-    title = "THE FOCUSED CAT";
 
-    description = "You can stay focused while multitasking!";
+  /* DISTINCTIVE SPECIAL ABILITY */
 
-    tip =
-      "While doing a simple activity such as organizing your desk or folding clothes, estimate how much time has passed before checking the clock.";
+  else if (qualifiedAnimals.length > 0) {
+
+    let bestCandidate = qualifiedAnimals[0];
+
+    let tiedCandidates = qualifiedAnimals.filter(function(candidate) {
+
+      return (
+        candidate.score === bestCandidate.score &&
+        candidate.relativeError === bestCandidate.relativeError
+      );
+
+    });
+
+    let selectedCandidate =
+      tiedCandidates[
+        Math.floor(Math.random() * tiedCandidates.length)
+      ];
+
+    animal = selectedCandidate.name;
+
+  }
+
+
+  /* CONSISTENT EARLY OR LATE TENDENCY */
+
+  else if (earlyCount >= 3) {
+
+    animal = "Rabbit";
+
+  } else if (lateCount >= 3) {
+
+    animal = "Turtle";
+
+  }
+
+
+  /* RELATIVE STRENGTH FALLBACK */
+
+  else {
+
+    let strongestAnimals = [];
+
+    for (let i = 0; i < specialAnimals.length; i++) {
+
+      let candidate = specialAnimals[i];
+
+      if (
+        candidate.completed &&
+        scores[candidate.index] >= 80 &&
+        scores[candidate.index] >= overallAccuracy + 8
+      ) {
+
+        strongestAnimals.push({
+
+          name: candidate.name,
+
+          score: scores[candidate.index]
+
+        });
+
+      }
+
+    }
+
+    strongestAnimals.sort(function(a, b) {
+
+      return b.score - a.score;
+
+    });
+
+    if (strongestAnimals.length > 0) {
+
+      let bestScore = strongestAnimals[0].score;
+
+      let tiedAnimals = strongestAnimals.filter(function(candidate) {
+
+        return candidate.score === bestScore;
+
+      });
+
+      let selectedAnimal =
+        tiedAnimals[
+          Math.floor(Math.random() * tiedAnimals.length)
+        ];
+
+      animal = selectedAnimal.name;
+
+      if (animal === "Cheetah") {
+
+        animalProfiles.Cheetah.description =
+          "Playback Speed is one of your strongest challenges!";
+
+      } else if (animal === "Chameleon") {
+
+        animalProfiles.Chameleon.description =
+          "Twisted Clock is one of your strongest challenges!";
+
+      } else if (animal === "Elephant") {
+
+        animalProfiles.Elephant.description =
+          "Sand Clock is one of your strongest challenges!";
+
+      } else if (animal === "Cat") {
+
+        animalProfiles.Cat.description =
+          "Color Hunt is one of your strongest challenges!";
+
+      }
+
+    } else if (averageDifference < -0.5) {
+
+      animal = "Rabbit";
+
+    } else if (averageDifference > 0.5) {
+
+      animal = "Turtle";
+
+    } else {
+
+      animal = "Owl";
+
+      animalProfiles.Owl.description =
+        "Your timing has no strong early or late tendency. Keep practicing to improve your accuracy!";
+
+    }
 
   }
 
 
   /* DISPLAY TIME ANIMAL */
 
+  const profile = animalProfiles[animal];
+
   updateText("animal-name", animal);
 
-  document.querySelector("#animal-image p").textContent = emoji;
+  document.querySelector("#animal-image p").textContent =
+    profile.emoji;
 
-  updateText("animal-title", title);
+  updateText("animal-title", profile.title);
 
-  updateText("animal-description", description);
+  updateText("animal-description", profile.description);
 
-  updateText("animal-tip", tip);
+  updateText("animal-tip", profile.tip);
 
 
   /* PERSONALIZED PRACTICE SUGGESTION */
